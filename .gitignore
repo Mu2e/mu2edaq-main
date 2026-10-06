@@ -5,3 +5,4 @@ __pycache__/
 issue-drafts/
 .claude/
 .DS_Store
+docs/mega-review/issues/filed.tsv

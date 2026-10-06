@@ -7,9 +7,9 @@ running:
 - mu2e-tdaq-suite
 - mu2ebintools
 - mu2edaq-CFOControl
+- mu2edaq-cluster-tools
+- mu2edaq-commandline-tools
 - mu2edaq-config
-- mu2edaq-controlroom
-- mu2edaq-controlroom-setup
 - mu2edaq-dataformat-viewer
 - mu2edaq-kerberos
 - mu2edaq-kpp-scripts

@@ -56,3 +56,22 @@ code defaults + YAML + start-script exports that each disagree.
 - Flask development server used in production (dashboard, diskwatcher, heartbeatmonitor).
 - Unauthenticated destructive or secret-revealing web routes (dashboard `/api/clear`, fts `/config`,
   file-reaper `/config`, phone-notification admin with OIDC off, snapshot-viewer forgeable session).
+
+## From the control-room review (2026-10-06)
+
+- **Session layout conflict.** `mu2edaq-controlroom-setup` changed to three sessions on mu2e-mgr-01
+  (`dcs-main` :1/5951, `shift-main` :2/5952, `trig-main` :3/5953) in `da08771` (2026-06-25); the superproject's
+  `DAQ-ControlRoom-Instructions.md` and `DAQ-ControlRoom-Testing.md` still describe the old six-session layout,
+  and the smoke test's `--session daq-dl2` exits 1 against the shipped config. Staged as CRS-002; the superproject
+  docs need their own correction once the live layout is confirmed.
+- **CRS-001 (verified by orchestrator):** `crs-app:118` execs start scripts via their `~/controlroom/bin` symlink;
+  no app start script resolves symlinks (`SCRIPT_DIR` via `dirname BASH_SOURCE`, no `readlink`/`pwd -P`), so the
+  `cd "$SCRIPT_DIR"` lands in `~/controlroom/bin`. One fix in crs-app (exec the realpath) covers all twelve.
+- `mu2edaq-desktop/docs/INTERFACES.md` §1.5 says "nine of twelve" apps lack a session; correct count is eight.
+- `mu2edaq-discovery/doc/INTERFACES.md` §1.4 says no package sends unsolicited ANNOUNCE; the VNC sidecar does,
+  every 30 s by default (`mu2edaq-controlroom-setup/server/start-vnc-session.sh:15,63`).
+- **Retiring mu2edaq-controlroom** needs an unattended-renewal mode in mu2edaq-kerberos first. Route a new issue to
+  `Mu2e/mu2edaq-kerberos` (currently only described inside CR-001). Seven doc references still name
+  `mu2e-krb-cron.py` as the remedy: controlroom-setup (CRS-008), reverse-proxy, and the superproject.
+- `mu2edaq-controlroom` cron (CR-002) `kdestroy`s the operator's personal ticket; CR-003: keytab paths hard-coded to
+  one user's home, and `GetTicket.sh` is configured for a DUNE principal.

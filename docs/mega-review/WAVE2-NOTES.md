@@ -130,3 +130,20 @@ power-sequence skips 12 MC-2 inventory nodes (10 with BMCs); only `trk-15..18` i
   (ST-007). The otsdaq-mu2e-config review is checking what `setup_ots.sh` accepts for STM.
 - No tunnel forwards :8443 on either gateway — no evidence for the OTS gateway01/02 dispute from the tunnels.
 - ST-011: `tunnels.yaml` gives gateway01 and gateway02 the same offset, so only one binds.
+
+## From the CFOControl / runlog-db / dataformat-viewer review (2026-10-06)
+
+- `DAQ-ControlRoom-Testing.md:92` says dataformat-viewer "announces only while listening"; it announces at
+  launch (DFV-006). Fix the doc line, or let the DFV-006 fix make it true.
+- RL-001 (S1) applies to production mode (Docker, 0.0.0.0, open allauth signup). Every control-room launch is
+  forced into development mode (`start-mu2e-rundb-viewer:39`, ahead of `.env`) — RL-002. Before filing, establish
+  whether any host runs production mode; if none, RL-001 is latent and S2 may be the fair rating.
+- The MacroMaker UDP :5000 listener is otsdaq-utilities' `MacroMakerSupervisor` (`RemoteControlWorkLoop`), not
+  `CFOFrontEndInterface`; it runs every UDP request as `NO-USER` with `allUsers: 255`. otsdaq-utilities is not in
+  the superproject.
+- artdaq-core-mu2e lead (passed to its agent): `DTC_DMAPacket::ConvertToDataPacket` writes the subsystem ID to
+  word 1 bits 14:12 (`DTC_DMAPacket.cpp:21`); the reader takes word 2 bits 15:13 (`:43`).
+- Data Header subsystem-ID labels: YAML and spec say 7 = TDAQ, 3 and 6 reserved; the overlay enum says
+  3 = Other, 6 = MobileSync, 7 = Unused.
+- runlog-db's data source is otsdaq-mu2e `RunInfoPlugins/DBRunInfo` (shared PostgreSQL, schema
+  `OTSDAQ_RUNINFO_DATABASE_SCHEMA`); manifest edge uses `via: postgres-read`, now in the contract vocabulary.

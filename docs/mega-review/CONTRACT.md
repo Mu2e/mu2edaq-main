@@ -101,7 +101,7 @@ runtime:
 interactions:
   depends_on:
     - package: mu2edaq-fts
-      via: sqlite-read         # http | zmq | udp | sqlite-read | subprocess | import | link | ssh
+      via: sqlite-read         # http | zmq | udp | sqlite-read | postgres-read | subprocess | import | link | ssh
       direction: out
       evidence: "src/mu2edaq_file_reaper/fts_gate.py:44"    # MANDATORY file:line
   depended_on_by: []           # LEAVE EMPTY — computed by the aggregator
@@ -322,8 +322,7 @@ Refs: mega-review
 Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
 ```
 
-`type` ∈ `docs | fix | chore`. At most 3 commits per package:
-docs, man pages, man-layout normalization. **Commit on the branch; do not push** — Wave 4
+`type` ∈ `docs | fix | chore`. Commit in the §10 order; four or five commits per package is expected. **Commit on the branch; do not push** — Wave 4
 pushes submodules first and the superproject gitlink last.
 
 ---

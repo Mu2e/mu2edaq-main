@@ -6,14 +6,18 @@ running:
 - artdaq-core-mu2e
 - artdaq-mu2e
 - mu2e-pcie-utils
-- mu2edaq-CFOControl
 - mu2edaq-cluster-tools
 - mu2edaq-commandline-tools
-- mu2edaq-dataformat-viewer
-- mu2edaq-runlog-db
 - otsdaq-mu2e
+- otsdaq-mu2e-calorimeter
 - otsdaq-mu2e-config
+- otsdaq-mu2e-crv
+- otsdaq-mu2e-dqm
+- otsdaq-mu2e-extmon
+- otsdaq-mu2e-stm
+- otsdaq-mu2e-sync
 - otsdaq-mu2e-tracker
+- otsdaq-mu2e-trigger
 waves:
 - name: 0 Setup
   scope: branches, mkdocs toolchain, review contract, quarantine record, CI guard

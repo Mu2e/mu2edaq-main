@@ -393,3 +393,11 @@ Two waves of agents were terminated mid-run by usage limits, losing every uncomm
 
 The tracker counts a package as done only when `package.yaml` is committed, so commit it last.
 If you are resuming a draft, first commit any draft file you have verified as correct, then continue.
+
+## 11. Live services run from these checkouts
+
+`org.mu2edaq.notify-server` (the phone pager) and its proxy tunnel run under launchd with
+`mu2edaq-phone-notification-system/` as their working directory, executing whatever is checked
+out there. **Never `git switch`, `checkout`, `stash`, `reset` or edit runtime files (code, config,
+scripts) in any package.** Before relying on this for another package, check
+`~/Library/LaunchAgents/` for plists that reference it.

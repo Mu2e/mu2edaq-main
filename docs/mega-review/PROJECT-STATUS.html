@@ -93,16 +93,17 @@ a{color:var(--accent)}
 </header>
 
 <section><div class="summary">
-    <div class="tile"><div class="n">13 / 44</div><div class="l">packages documented &middot; 9 in progress &middot; 4 drafts waiting</div><div class="bar"><span style="width:30%"></span></div></div>
-    <div class="tile"><div class="n">167</div><div class="l">findings in documented packages</div>
-      <div class="sevbar"><span class="s1">S1 3</span><span class="s2">S2 35</span><span class="s3">S3 89</span><span class="s4">S4 40</span></div></div>
-    <div class="tile"><div class="n">112</div><div class="l">man pages in documented packages</div></div>
+    <div class="tile"><div class="n">15 / 44</div><div class="l">packages documented &middot; 10 in progress &middot; 3 drafts waiting</div><div class="bar"><span style="width:34%"></span></div></div>
+    <div class="tile"><div class="n">198</div><div class="l">findings in documented packages</div>
+      <div class="sevbar"><span class="s1">S1 4</span><span class="s2">S2 37</span><span class="s3">S3 109</span><span class="s4">S4 48</span></div></div>
+    <div class="tile"><div class="n">144</div><div class="l">man pages in documented packages</div></div>
     <div class="tile"><div class="n">0</div><div class="l">issues filed &middot; all staged for one user-run script</div></div>
 </div></section>
 
 <section>
   <h2>Needs you</h2>
   <div class="act">
+    <p><strong>The live pager's admin pages are open.</strong> <code>org.mu2edaq.notify-server</code> is running under launchd from this checkout with <code>config/notify-server.yaml</code>, where OIDC is off, and <code>require_login</code> does nothing when OIDC is off (<code>auth.py:97</code>). Tested with that config: anonymous requests can enroll a device or delete the <code>all-phones</code> destination, silencing every page. The live endpoint was not probed. Turning OIDC on, or restricting the proxy to the API paths, closes it.</p>
     <p><strong>Public issue with a stub body.</strong> <a href="https://github.com/Mu2e/mu2edaq-discovery/issues/8">Mu2e/mu2edaq-discovery#8</a> was created by a review agent with the body <code>test</code> before GitHub writes were blocked. The filing script's first action replaces it with the real write-up.</p>
     <p><strong>Filing script.</strong> <code>docs/mega-review/issues/file-issues.sh</code> prints the plan; <code>--go</code> files it. It checks each finding's fingerprint on GitHub first, so it is safe to re-run. Run it with the <code>!</code> prefix &mdash; the session classifier denies GitHub writes to agents.</p>
     <p><strong>Security-class findings on public repos.</strong> Filing the dashboard S1 and the fts secret-exposure S2 as public issues discloses them. Consider holding those two (<code>--repo</code> lets you file repo by repo) or using a private security advisory.</p>
@@ -134,22 +135,22 @@ a{color:var(--accent)}
 <tr class="grp"><th colspan="5">substrate <span class="gc">1 / 2</span></th></tr>
 <tr><td class="mono">mu2edaq-discovery</td><td class="c">A</td><td><span class="chip done">documented</span></td><td><span class="sev s2">S2&times;3</span> <span class="sev s3">S3&times;7</span> <span class="sev s4">S4&times;6</span></td><td class="deps"><span class=muted>none</span></td></tr>
 <tr><td class="mono">mu2edaq-config</td><td class="c">A</td><td><span class="chip part">draft on disk</span></td><td></td><td class="deps"></td></tr>
-<tr class="grp"><th colspan="5">monitoring <span class="gc">6 / 8</span></th></tr>
+<tr class="grp"><th colspan="5">monitoring <span class="gc">7 / 8</span></th></tr>
 <tr><td class="mono">mu2edaq-dashboard</td><td class="c">A</td><td><span class="chip done">documented</span></td><td><span class="sev s1">S1&times;1</span> <span class="sev s2">S2&times;4</span> <span class="sev s3">S3&times;8</span> <span class="sev s4">S4&times;1</span></td><td class="deps">discovery</td></tr>
 <tr><td class="mono">mu2edaq-diskwatcher</td><td class="c">A</td><td><span class="chip done">documented</span></td><td><span class="sev s2">S2&times;1</span> <span class="sev s3">S3&times;4</span> <span class="sev s4">S4&times;3</span></td><td class="deps">discovery, discovery, discovery, diskwatcher, operations</td></tr>
 <tr><td class="mono">mu2edaq-heartbeatmonitor</td><td class="c">A</td><td><span class="chip done">documented</span></td><td><span class="sev s2">S2&times;2</span> <span class="sev s3">S3&times;8</span> <span class="sev s4">S4&times;4</span></td><td class="deps">discovery</td></tr>
 <tr><td class="mono">mu2edaq-bigredbox</td><td class="c">A</td><td><span class="chip prog">agent running</span></td><td></td><td class="deps"></td></tr>
 <tr><td class="mono">mu2edaq-downtime-logger</td><td class="c">A</td><td><span class="chip done">documented</span></td><td><span class="sev s2">S2&times;5</span> <span class="sev s3">S3&times;8</span> <span class="sev s4">S4&times;3</span></td><td class="deps">discovery</td></tr>
-<tr><td class="mono">mu2edaq-phone-notification-system</td><td class="c">A</td><td><span class="chip prog">agent running</span></td><td></td><td class="deps"></td></tr>
+<tr><td class="mono">mu2edaq-phone-notification-system</td><td class="c">A</td><td><span class="chip done">documented</span></td><td><span class="sev s1">S1&times;1</span> <span class="sev s2">S2&times;1</span> <span class="sev s3">S3&times;13</span> <span class="sev s4">S4&times;2</span></td><td class="deps">discovery, discovery, discovery</td></tr>
 <tr><td class="mono">mu2edaq-snapshot-viewer</td><td class="c">A</td><td><span class="chip done">documented</span></td><td><span class="sev s1">S1&times;1</span> <span class="sev s2">S2&times;7</span> <span class="sev s3">S3&times;5</span> <span class="sev s4">S4&times;2</span></td><td class="deps">discovery</td></tr>
 <tr><td class="mono">mu2edaq-trigger-scalers</td><td class="c">A</td><td><span class="chip done">documented</span></td><td><span class="sev s3">S3&times;7</span> <span class="sev s4">S4&times;5</span></td><td class="deps">discovery, controlroom-setup</td></tr>
 <tr class="grp"><th colspan="5">data-movement <span class="gc">2 / 2</span></th></tr>
 <tr><td class="mono">mu2edaq-fts</td><td class="c">A</td><td><span class="chip done">documented</span></td><td><span class="sev s2">S2&times;7</span> <span class="sev s3">S3&times;7</span> <span class="sev s4">S4&times;1</span></td><td class="deps">discovery, controlroom-setup</td></tr>
 <tr><td class="mono">mu2edaq-file-reaper</td><td class="c">A</td><td><span class="chip done">documented</span></td><td><span class="sev s1">S1&times;1</span> <span class="sev s2">S2&times;3</span> <span class="sev s3">S3&times;9</span> <span class="sev s4">S4&times;3</span></td><td class="deps">fts, discovery, phone-notification-system, phone-notification-system, dashboard, bigredbox</td></tr>
-<tr class="grp"><th colspan="5">control-room <span class="gc">2 / 4</span></th></tr>
+<tr class="grp"><th colspan="5">control-room <span class="gc">3 / 4</span></th></tr>
 <tr><td class="mono">mu2edaq-controlcenter</td><td class="c">A</td><td><span class="chip done">documented</span></td><td><span class="sev s3">S3&times;3</span> <span class="sev s4">S4&times;3</span></td><td class="deps">dashboard, diskwatcher, heartbeatmonitor, fts, discovery</td></tr>
 <tr><td class="mono">mu2edaq-desktop</td><td class="c">A</td><td><span class="chip done">documented</span></td><td><span class="sev s2">S2&times;2</span> <span class="sev s3">S3&times;5</span> <span class="sev s4">S4&times;2</span></td><td class="deps">controlcenter, dashboard, bigredbox, downtime-logger, diskwatcher, fts, heartbeatmonitor, resource-manager, runlog-db, trigger-scalers, dataformat-viewer, CFOControl</td></tr>
-<tr><td class="mono">mu2edaq-controlroom-setup</td><td class="c">A</td><td><span class="chip prog">agent running</span></td><td></td><td class="deps"></td></tr>
+<tr><td class="mono">mu2edaq-controlroom-setup</td><td class="c">A</td><td><span class="chip done">documented</span></td><td><span class="sev s2">S2&times;1</span> <span class="sev s3">S3&times;7</span> <span class="sev s4">S4&times;6</span></td><td class="deps">discovery, discovery, discovery, controlcenter, dashboard, bigredbox, downtime-logger, diskwatcher, fts, heartbeatmonitor, resource-manager, runlog-db, trigger-scalers, dataformat-viewer, CFOControl</td></tr>
 <tr><td class="mono">mu2edaq-controlroom</td><td class="c">A</td><td><span class="chip prog">agent running</span></td><td></td><td class="deps"></td></tr>
 <tr class="grp"><th colspan="5">network-arbitration <span class="gc">2 / 4</span></th></tr>
 <tr><td class="mono">mu2edaq-reverse-proxy</td><td class="c">A</td><td><span class="chip done">documented</span></td><td><span class="sev s2">S2&times;1</span> <span class="sev s3">S3&times;7</span> <span class="sev s4">S4&times;6</span></td><td class="deps">discovery</td></tr>
@@ -163,9 +164,9 @@ a{color:var(--accent)}
 <tr><td class="mono">mu2edaq-operations</td><td class="c">A</td><td><span class="chip prog">agent running</span></td><td></td><td class="deps"></td></tr>
 <tr><td class="mono">mu2edaq-power-recovery</td><td class="c">A</td><td><span class="chip prog">agent running</span></td><td></td><td class="deps"></td></tr>
 <tr><td class="mono">mu2edaq-shifter-tools</td><td class="c">A</td><td><span class="chip prog">agent running</span></td><td></td><td class="deps"></td></tr>
-<tr><td class="mono">mu2edaq-CFOControl</td><td class="c">A</td><td><span class="chip part">draft on disk</span></td><td></td><td class="deps"></td></tr>
-<tr><td class="mono">mu2edaq-runlog-db</td><td class="c">A</td><td><span class="chip todo">not started</span></td><td></td><td class="deps"></td></tr>
-<tr><td class="mono">mu2edaq-dataformat-viewer</td><td class="c">A</td><td><span class="chip todo">not started</span></td><td></td><td class="deps"></td></tr>
+<tr><td class="mono">mu2edaq-CFOControl</td><td class="c">A</td><td><span class="chip prog">agent running</span></td><td></td><td class="deps"></td></tr>
+<tr><td class="mono">mu2edaq-runlog-db</td><td class="c">A</td><td><span class="chip prog">agent running</span></td><td></td><td class="deps"></td></tr>
+<tr><td class="mono">mu2edaq-dataformat-viewer</td><td class="c">A</td><td><span class="chip prog">agent running</span></td><td></td><td class="deps"></td></tr>
 <tr><td class="mono">mu2edaq-kpp-scripts</td><td class="c">C</td><td><span class="chip todo">not started</span></td><td></td><td class="deps"></td></tr>
 <tr class="grp"><th colspan="5">artdaq-data-path <span class="gc">0 / 5</span></th></tr>
 <tr><td class="mono">artdaq-core-mu2e</td><td class="c">B</td><td><span class="chip todo">not started</span></td><td></td><td class="deps"></td></tr>
@@ -192,6 +193,7 @@ a{color:var(--accent)}
   <h2>Findings that matter most</h2>
   <p class="note">Each was read in the source by the orchestrator, not taken from an agent's report. Full write-ups are staged in each package's <code>ISSUES-PENDING.md</code>.</p>
   <div class="panel">
+    <div class="finding"><span class="sv s1">S1</span><div><span class="pk">mu2edaq-phone-notification-system &middot; server/auth.py:97</span><p>With the configuration production runs, every admin page is unauthenticated: <code>require_login</code> is a no-op when OIDC is disabled, and it is disabled. An anonymous request can delete a notification destination, which silences every page, or mint a device enrollment link. Staged as a comment on the existing issue #1.</p></div></div>
     <div class="finding"><span class="sv s1">S1</span><div><span class="pk">mu2edaq-file-reaper &times; mu2edaq-fts &middot; fts_gate.py:56, poller.py:477-506</span><p><strong>The reaper can delete the only good copy of raw data.</strong> When fts finds a transferred file's checksum does not match, it marks the row not ready for deletion but leaves its status at <code>COMPLETED</code>, so its own cleaner keeps the source. The reaper's gate looks only at status, so it deletes that source once the disk crosses a delete tier, and the corrupt remote copy is all that remains. Either package can close it: the reaper requires <code>ready_for_deletion</code>, or fts moves mismatched rows out of <code>COMPLETED</code>.</p></div></div>
     <div class="finding"><span class="sv s1">S1</span><div><span class="pk">mu2edaq-dashboard &middot; dashboard.py:317</span><p><code>POST /api/clear</code> runs an unconditional <code>DELETE FROM messages</code> with no authentication, on a <code>0.0.0.0</code> bind with <code>cors_allowed_origins="*"</code>. Any web page a shifter has open can erase the run's message history with one request. The confirmation dialog is client-side only.</p></div></div>
     <div class="finding"><span class="sv s1">S1</span><div><span class="pk">mu2edaq-snapshot-viewer &middot; config/server.yaml:20,77</span><p>The committed server config sets <code>secret_key: "test"</code> and <code>password: "test"</code>, so anyone can forge an admin session for the screenshot server. The deploy script rsyncs <code>config/</code> on every run, which reverts a fixed key on the host. <code>config/client.yaml</code> also commits a real upload token. The repo is private, which limits but does not remove the exposure.</p></div></div>

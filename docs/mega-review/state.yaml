@@ -4,14 +4,16 @@ updated: 2026-10-06
 wave: 1b
 running:
 - Bootstrap
+- mu2edaq-CFOControl
 - mu2edaq-bigredbox
 - mu2edaq-controlroom
 - mu2edaq-controlroom-setup
+- mu2edaq-dataformat-viewer
 - mu2edaq-heartbeatmonitor
 - mu2edaq-kerberos
 - mu2edaq-operations
-- mu2edaq-phone-notification-system
 - mu2edaq-power-recovery
+- mu2edaq-runlog-db
 - mu2edaq-shifter-tools
 waves:
 - name: 0 Setup

@@ -5,14 +5,11 @@ wave: 1b
 running:
 - artdaq-core-mu2e
 - artdaq-mu2e
-- mu2e-tdaq-suite
-- mu2ebintools
+- mu2e-pcie-utils
 - mu2edaq-CFOControl
 - mu2edaq-cluster-tools
 - mu2edaq-commandline-tools
-- mu2edaq-config
 - mu2edaq-dataformat-viewer
-- mu2edaq-kpp-scripts
 - mu2edaq-runlog-db
 - otsdaq-mu2e
 - otsdaq-mu2e-config

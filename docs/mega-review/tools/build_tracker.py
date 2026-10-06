@@ -103,6 +103,16 @@ def collect(root: Path, state):
     return rows
 
 
+def issue_plan():
+    """Actionable records in the generated filing plan, and how many repos they touch."""
+    import json
+    p = Path(__file__).resolve().parents[1] / "issues" / "manifest.json"
+    if not p.exists():
+        return 0, 0
+    live = [r for r in json.loads(p.read_text()) if r["action"] in ("create", "comment", "edit")]
+    return len(live), len({r["repo"] for r in live})
+
+
 def render_tiles(rows):
     n = len(rows)
     done = sum(r["status"] == "done" for r in rows)
@@ -112,12 +122,13 @@ def render_tiles(rows):
     total = sum(sev.values())
     man = sum(r["man"] or 0 for r in rows)
     pct = round(100 * done / n)
+    staged, repos = issue_plan()
     return f"""
     <div class="tile"><div class="n">{done} / {n}</div><div class="l">packages documented &middot; {running} in progress &middot; {draft} drafts waiting</div><div class="bar"><span style="width:{pct}%"></span></div></div>
     <div class="tile"><div class="n">{total}</div><div class="l">findings in documented packages</div>
       <div class="sevbar">{''.join(f'<span class="s{s[1]}">{s} {sev[s]}</span>' for s in SEVS)}</div></div>
     <div class="tile"><div class="n">{man}</div><div class="l">man pages in documented packages</div></div>
-    <div class="tile"><div class="n">0</div><div class="l">issues filed &middot; all staged for one user-run script</div></div>"""
+    <div class="tile"><div class="n">{staged}</div><div class="l">issues staged across {repos} repos &middot; 0 filed</div></div>"""
 
 
 def render_waves(state):

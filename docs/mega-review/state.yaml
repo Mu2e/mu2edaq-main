@@ -6,8 +6,6 @@ running:
 - artdaq-core-mu2e
 - artdaq-mu2e
 - mu2e-pcie-utils
-- mu2edaq-cluster-tools
-- mu2edaq-commandline-tools
 - otsdaq-mu2e
 - otsdaq-mu2e-calorimeter
 - otsdaq-mu2e-config

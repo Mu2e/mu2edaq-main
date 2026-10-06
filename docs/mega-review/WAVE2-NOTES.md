@@ -165,3 +165,22 @@ Fermilab account.
 Options to put to the user before any push: (a) push as-is (equivalent to public filing); (b) keep
 `ISSUES-PENDING.md` and `docs/mega-review/` out of public repos and move them to the private documentation repo;
 (c) push with S1/S2 security items redacted until fixed.
+
+## From the commandline-tools / cluster-tools review (2026-10-06)
+
+- **Committed otsdaq CookieCode (verified by orchestrator, value not recorded):** `otsdaq-mu2e-crv/UserWebGUI/js/mu2e.js:21`,
+  512 hex chars, tracked in a PUBLIC repo since `384409a` (2024-12-05); reportedly grants configuration writes.
+  Passed to the crv agent to assess and stage. Already public ~10 months, so filing adds no disclosure; the otsdaq
+  admin should invalidate it regardless of whether it still works.
+- **TFM port default (CLT-001, S2):** every commandline-tools profile without `tfm_url` resolves the TFM to port 3047,
+  a CRV-specific constant, so `daq-state --instance tracker` silently shows CRV state. Same class as the shifter
+  `-L 3025` bug.
+- **FEMacros format disagreement (CLT-006):** commandline-tools parses `FEMacros` on `:` with no tooltip;
+  `otsdaq-mu2e/.../Mu2eHardware.js:153` and CFOControl parse `;` with a tooltip. Answers the open question in
+  `mu2edaq-CFOControl/docs/INTERFACES.md` §2.1.
+- **OTS URL scheme/ports (CLT-008):** commandline-tools' HOWTO uses `https://localhost:3075`; the shifter docs use
+  `http`, put CRV on 3085, and forward neither gateway+1 nor 3047.
+- **Topology:** cluster-tools `config/mu2e_daq.yaml` = 14 trk / 8 calo (matches diskwatcher), and `mu2edaq-config`
+  vendors three identical copies. Running list: 14/8 (diskwatcher, cluster-tools ×4 incl. config copies),
+  18/14 (operations YAML, power-recovery topology), 14/11 (power-sequence), node_list.sh, daq_nodes.json, shifter docs.
+- Closeable: `Mu2e/mu2edaq-cluster-tools#4` (fixed by `905d344`).

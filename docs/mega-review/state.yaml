@@ -7,11 +7,12 @@ running:
 - mu2edaq-bigredbox
 - mu2edaq-controlroom
 - mu2edaq-controlroom-setup
-- mu2edaq-file-reaper
 - mu2edaq-heartbeatmonitor
 - mu2edaq-kerberos
+- mu2edaq-operations
 - mu2edaq-phone-notification-system
 - mu2edaq-power-recovery
+- mu2edaq-shifter-tools
 waves:
 - name: 0 Setup
   scope: branches, mkdocs toolchain, review contract, quarantine record, CI guard

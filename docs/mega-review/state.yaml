@@ -1,7 +1,7 @@
 # Hand-maintained orchestration state for the tracker. Everything else on the
 # page is derived from the package manifests (<pkg>/<doc|docs>/package.yaml).
 updated: 2026-10-06
-wave: 1b
+wave: 1b + 3
 running:
 - artdaq-core-mu2e
 - artdaq-mu2e
@@ -23,7 +23,7 @@ waves:
   scope: branches, mkdocs toolchain, review contract, quarantine record, CI guard
   status: done
 - name: 1a Shifter docs
-  scope: fix the published operator site
+  scope: 'fix the published operator site (merged as PR #1; publish blocked on a Python 3.9 pin)'
   status: done
 - name: 1b Packages
   scope: per-package review, manifest, docs, man pages
@@ -32,8 +32,9 @@ waves:
   scope: ports, topology, inventory duplication, cross-repo defects, filed once each
   status: todo
 - name: 3 Aggregation
-  scope: daq-expert site and daq-expert-markdown corpus from the manifests
-  status: todo
+  scope: daq-expert site and daq-expert-markdown corpus from the manifests (generator built against 30 packages; re-run at
+    the end)
+  status: prog
 - name: 4 Verify and ship
   scope: strict builds, man lint, parity checks, pushes, PRs
   status: todo

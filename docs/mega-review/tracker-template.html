@@ -92,6 +92,8 @@ a{color:var(--accent)}
 <section>
   <h2>Needs you</h2>
   <div class="act">
+    <p><strong>The corrected shifter site is not live yet.</strong> You merged the shifter fixes as PR #1 on 10-06, but the publish job failed at <code>pip install</code>: I pinned <code>pymdown-extensions==12.1</code>, which needs Python 3.10, and the publish runner is 3.9. Your other session's branch <code>fix/publish-py39</code> pins 10.21.3 (supports 3.9; checked on PyPI). It is committed locally but not pushed; pushing and merging it republishes.</p>
+    <p><strong>Decide how security write-ups may leave this machine.</strong> <code>mu2edaq-main</code> and several package repos are public. Pushing their <code>ISSUES-PENDING.md</code> files, or this review's notes in <code>docs/mega-review/</code>, discloses unfixed S1/S2 defects exactly as public issues would. Options: push as-is; keep the write-ups only in the private documentation repo; or redact security items until fixed. The expert site already carries counts only.</p>
     <p><strong>The live pager's admin pages are open.</strong> <code>org.mu2edaq.notify-server</code> is running under launchd from this checkout with <code>config/notify-server.yaml</code>, where OIDC is off, and <code>require_login</code> does nothing when OIDC is off (<code>auth.py:97</code>). Tested with that config: anonymous requests can enroll a device or delete the <code>all-phones</code> destination, silencing every page. The live endpoint was not probed. Turning OIDC on, or restricting the proxy to the API paths, closes it.</p>
     <p><strong>A stale copy can overwrite the corrected shifter site.</strong> <code>mu2edaq-operations/shifter/deploy.sh</code> rsyncs to the same live path as <code>mu2edaq-documentation</code>. Running it publishes the July copy over the corrected pages. Nobody should run it; replacing that directory with a pointer README removes the hazard and needs your approval.</p>
     <p><strong>Rotate the pager's APNs key.</strong> The key in <code>mu2edaq-config</code> is the production key (same SHA-256 as the live pager's), readable by 133 accounts. The snapshot-viewer session key and upload token in the same snapshots also need replacing.</p>
@@ -164,7 +166,7 @@ a{color:var(--accent)}
 
 <section>
   <h2>Shifter site</h2>
-  <p>Committed in <code>mu2edaq-documentation</code> as <code>efc6ab6</code>. The site now builds clean under <code>mkdocs build --strict</code> with anchor validation, and a new PR check keeps it that way.</p>
+  <p>Merged to <code>main</code> as PR #1 on 2026-10-06. Not yet live: the publish job failed on a Python 3.9 incompatibility in the pinned requirements (see Needs you). The site builds clean under <code>mkdocs build --strict</code> with anchor validation, and a PR check keeps it that way.</p>
   <ul>
     <li>Fixed all six strict-mode failures: broken links, a missing image, two dead anchors.</li>
     <li>Fixed a live tunnel bug: the one-line ssh command bound local port 3025 twice, so the HWDev forward never opened.</li>

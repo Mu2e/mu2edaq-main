@@ -118,7 +118,9 @@ def parse_file(path: Path, default_repo: str, package: str):
         filed = FILED.search(head)
         com = COMMENT_ON.search(head) or COMMENT_ON.search(
             "\n".join(l for l in block if "Dedup note" in l or "do not file" in l.lower()))
-        if filed:
+        if "SUPERSEDED" in head:
+            rec.update(action="superseded")
+        elif filed:
             rec.update(action="edit", number=int(filed.group(1)))
         elif com:
             rec.update(action="comment", number=int(com.group(2)))
@@ -166,6 +168,8 @@ def main():
         else:
             seen[key] = r["id"]
 
+    import shutil
+    shutil.rmtree(outdir / "bodies", ignore_errors=True)   # drop bodies from earlier drafts
     (outdir / "bodies").mkdir(parents=True, exist_ok=True)
     for r in records:
         if not r["body"]:
@@ -176,7 +180,8 @@ def main():
         r["body_file"] = str(f.relative_to(outdir))
     manifest = [{k: v for k, v in r.items() if k != "body"} for r in records]
     (outdir / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n")
-    write_script(outdir, [r for r in records if r.get("body_file") and r["action"] != "skip-duplicate"])
+    write_script(outdir, [r for r in records if r.get("body_file")
+                          and r["action"] not in ("skip-duplicate", "superseded")])
 
     by_action = {}
     for r in records:

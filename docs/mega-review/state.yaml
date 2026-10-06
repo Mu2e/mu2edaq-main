@@ -12,10 +12,11 @@ running:
 - mu2edaq-dataformat-viewer
 - mu2edaq-kpp-scripts
 - mu2edaq-operations
-- mu2edaq-power-recovery
 - mu2edaq-runlog-db
 - mu2edaq-shifter-tools
 - otsdaq-mu2e
+- otsdaq-mu2e-config
+- otsdaq-mu2e-tracker
 waves:
 - name: 0 Setup
   scope: branches, mkdocs toolchain, review contract, quarantine record, CI guard

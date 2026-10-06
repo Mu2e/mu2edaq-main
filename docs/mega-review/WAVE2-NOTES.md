@@ -91,3 +91,19 @@ code defaults + YAML + start-script exports that each disagree.
   Cross-check against controlroom-setup's CRS-007 (credentials delegated into shared accounts) — same pattern.
 - Bootstrap has no ssh entries for `g2gateway01` or `mu2e-mc1-worker-NN`; cluster-tools routes `mu2e-dl-01` directly
   while Bootstrap jumps — a routing disagreement between the two ssh-config sources.
+
+## Wave 4 — packages whose default branch moved after the review branch was cut
+
+Review commits are docs-only and almost entirely new files, so each should rebase cleanly; re-validate
+findings against the new head before filing.
+
+| Package | Review branch base | Current head | Notes |
+|---|---|---|---|
+| mu2edaq-power-recovery | `8f1746f` | `origin/main` `dc91bb2` (v0.2.0, 2026-10-06, PRs #26-#33, closed #1-#24) | Reviewed against `dc91bb2` already. Foreign dirty `requirements.txt` blocks a fast-forward — resolve with the owner first. Superproject gitlink still `40fbe02`. |
+| mu2edaq-kerberos | `66e7b7f` | local `main` `00724ad` (v1.2.0), unpushed | Pushing publishes 3 never-pushed commits. |
+| mu2edaq-file-reaper | fast-forwarded to `main` `b4524a1` on 2026-10-06 | — | already current |
+
+Also: PWR-004 — `mu2e-mgr-01` is in power-recovery's topology but missing from `daq-operations`
+`nodes_config.yaml` (the only difference between those two files). PWR-012 corrects the brief: power-recovery
+does **not** pass `--org mu2e`; the organisation comes from `VAULT_ORG` or mu2edaq-kerberos's default.
+power-sequence skips 12 MC-2 inventory nodes (10 with BMCs); only `trk-15..18` is recorded as deliberate.

@@ -306,7 +306,7 @@ This matters most in `Mu2e/daq-operations` (36 open), `mu2edaq-power-recovery` (
 | Package | Route |
 |---|---|
 | `artdaq-core-mu2e` | File to **`Mu2e/artdaq-core-mu2e`**. The submodule URL points at `normanajn/artdaq-core-mu2e`, which has issues **disabled**; the URL itself is a separate S3 filed against `Mu2e/mu2edaq-main`. |
-| `mu2edaq-file-reaper` | No remote, and `Mu2e/mu2edaq-file-reaper` 404s. **Do not create the repo.** Write every finding to `docs/ISSUES-PENDING.md` in the exact body format above, fingerprints included. |
+| `mu2edaq-file-reaper` | **Now `Mu2e/mu2edaq-file-reaper` (public, issues on)** — registered by another session on 2026-10-01. Route its findings there like any other package. |
 | `mu2edaq-kerberos-standards` | This is a **git worktree of `mu2edaq-kerberos`**, not a separate package. Document it once, as `mu2edaq-kerberos`. Do not produce a second manifest. |
 | `mu2edaq-operations` | Its remote is **`Mu2e/daq-operations`**, not `mu2edaq-operations`. File there. |
 | `mu2edaq-kpp-scripts`, `mu2e-tdaq-suite` | One issue each: empty stub, declare intent or remove from `.gitmodules`. |
@@ -337,3 +337,46 @@ pushes submodules first and the superproject gitlink last.
 - [ ] every filed issue URL is in `findings[]` with its fingerprint
 - [ ] `git status` in your package shows only intended files
 - [ ] you changed no code
+
+---
+
+## 9. Revisions after the 2026-10-06 restart — these override anything above
+
+1. **Do not attempt any GitHub write.** `gh issue create`, `gh issue edit`, `gh issue comment`
+   and `gh label create` have been denied by the session's permission classifier every time,
+   in every agent. Re-attempting wastes turns. Stage every finding in `$DOC/ISSUES-PENDING.md`
+   (§6 format, fingerprints included). The orchestrator generates one filing script from all
+   of them for the user to run. `gh issue list` / `gh repo view` (reads) do work — still dedup.
+   Use `issue: pending` in `package.yaml` findings.
+2. **Stage only files you wrote. Never `git add -A` or `git add .`.** Several working trees
+   hold uncommitted changes from *other* sessions that must not enter a mega-review commit:
+   `mu2edaq-cluster-tools/config/mu2e_daq.yaml` (MC1 gateway change, 2026-10-02),
+   `mu2edaq-power-recovery/requirements.txt` and `.claude/`, `mu2edaq-operations/myfile.yaml`.
+   Before committing, `git status --porcelain` must show nothing of yours left unstaged and
+   nothing foreign staged.
+3. **After any man-page `git mv`, grep the package for the old flat path**
+   (`grep -rn "man/<page>"`, `grep -rn '"man"'` in tests, CMake `install(FILES man/...)`).
+   `mu2edaq-diskwatcher`'s test used `path.exists()` → `pytest.skip`, so the move turned a
+   version check into a *silent skip*. Report any hit precisely; the orchestrator fixes it.
+4. **Correction to a fact in earlier briefs.** `mu2edaq-trigger-scalers` does **not** run a
+   Python discovery sidecar — it links the C++ `Responder` directly
+   (`mu2edaq-trigger-scalers/CMakeLists.txt:85-90`, `src/main.cpp:91-108`). The system-`python3`
+   sidecar is `mu2edaq-controlroom-setup/server/start-vnc-session.sh:58` launching
+   `vnc-discovery-responder.py`. Attribute the deployment constraint to controlroom-setup.
+5. **Discovery facts other pages should link, not restate:** `mu2edaq-discovery/doc/INTERFACES.md`
+   (wire protocol, §1.6 size enforcement, §1.8 malformed-input divergence, §6 what a consumer
+   must know). Every consumer must pass `meta` values as **strings** — a non-string makes the
+   service vanish from scans with no local error. Check this in each consumer you review.
+6. **Resuming partial work.** Some packages contain files from an agent that was terminated
+   mid-run (token limit). Treat them as a draft by a colleague: read them, verify their claims
+   against the source, complete what is missing, fix what is wrong. Do not assume they are
+   finished or correct, and do not discard them wholesale.
+7. **Established cross-package facts** (do not re-derive; flag if you find a contradiction):
+   - dashboard binds `ZMQ_PULL` on :5555; its senders PUSH-connect. Wire schema keys are in
+     `mu2edaq-dashboard/docs/INTERFACES.md`.
+   - fts actually binds **5003** (start script exports `CRS_PORT_HTTP=5003`, applied after
+     config load). Its config files' 8080/5004 are dead on every shipped path.
+   - fts `files` schema and status machine: `mu2edaq-fts/docs/INTERFACES.md`.
+   - Cluster topology now has **four** disagreeing copies: diskwatcher 14 trk / 8 calo;
+     operations `nodes_config.yaml` and power-recovery `topology.yaml` 18 / 14;
+     power-recovery `power-sequence.yaml` 14 / 11.

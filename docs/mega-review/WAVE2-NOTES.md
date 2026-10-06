@@ -147,3 +147,21 @@ power-sequence skips 12 MC-2 inventory nodes (10 with BMCs); only `trk-15..18` i
   3 = Other, 6 = MobileSync, 7 = Unused.
 - runlog-db's data source is otsdaq-mu2e `RunInfoPlugins/DBRunInfo` (shared PostgreSQL, schema
   `OTSDAQ_RUNINFO_DATABASE_SCHEMA`); manifest edge uses `via: postgres-read`, now in the contract vocabulary.
+
+## Wave 4 decision for the user — where security write-ups may go
+
+Visibility: `mu2edaq-main` **public**; `mu2edaq-documentation` private; packages mixed (public: phone-notification,
+runlog-db, power-recovery, file-reaper, ...; private: dashboard, fts, snapshot-viewer, config, ...). The published
+site `mu2e-exp.fnal.gov/online/` is behind Fermilab SSO (redirects to the Shibboleth IdP), so readable by every
+Fermilab account.
+
+- Pushing a package's `ISSUES-PENDING.md` (and, for some, ARCHITECTURE/INTERFACES prose) to a **public** repo
+  discloses unfixed S1/S2 defects exactly as filing public issues would.
+- `mu2edaq-main/docs/mega-review/` (WAVE2-NOTES, PROJECT-STATUS.html, tracker-template, the doc-repo staged issues)
+  names S1 defects; pushing the superproject branch publishes them.
+- Wave 3 policy already applied: the published daq-expert site carries no finding-level detail; full detail
+  lives only in `daq-expert-markdown/` in the private documentation repo.
+
+Options to put to the user before any push: (a) push as-is (equivalent to public filing); (b) keep
+`ISSUES-PENDING.md` and `docs/mega-review/` out of public repos and move them to the private documentation repo;
+(c) push with S1/S2 security items redacted until fixed.

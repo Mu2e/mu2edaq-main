@@ -44,8 +44,8 @@ TIER_B = set("artdaq-core-mu2e artdaq-mu2e mu2e-pcie-utils otsdaq-mu2e otsdaq-mu
              "otsdaq-mu2e-stm otsdaq-mu2e-sync otsdaq-mu2e-tracker otsdaq-mu2e-trigger".split())
 TIER_C = {"mu2edaq-kpp-scripts", "mu2e-tdaq-suite"}
 SEVS = ("S1", "S2", "S3", "S4")
-CHIP = {"done": "done", "running": "prog", "todo": "todo"}
-LABEL = {"done": "documented", "running": "agent running", "todo": "not started"}
+CHIP = {"done": "done", "running": "prog", "draft": "part", "todo": "todo"}
+LABEL = {"done": "documented", "running": "agent running", "draft": "draft on disk", "todo": "not started"}
 
 
 def e(s):
@@ -67,6 +67,13 @@ def man_count(pkg: Path):
     return sum(1 for p in pkg.glob("man/man*/*") if p.is_file())
 
 
+def has_draft(pkg: Path) -> bool:
+    """Uncommitted review files left by an agent that was stopped mid-run."""
+    out = subprocess.run(["git", "-C", str(pkg), "status", "--porcelain", "--", "doc", "docs", "man"],
+                         capture_output=True, text=True).stdout
+    return bool(out.strip())
+
+
 def committed(pkg: Path, rel: str) -> bool:
     r = subprocess.run(["git", "-C", str(pkg), "ls-files", "--error-unmatch", rel],
                        capture_output=True)
@@ -81,7 +88,8 @@ def collect(root: Path, state):
             pkg = root / name
             m, d = manifest(pkg)
             done = bool(m) and committed(pkg, f"{d}/package.yaml")
-            status = "done" if done else ("running" if name in running else "todo")
+            status = ("done" if done else "running" if name in running
+                      else "draft" if has_draft(pkg) else "todo")
             sev = Counter()
             for f in (m or {}).get("findings") or []:
                 if isinstance(f, dict) and f.get("severity") in SEVS:
@@ -99,12 +107,13 @@ def render_tiles(rows):
     n = len(rows)
     done = sum(r["status"] == "done" for r in rows)
     running = sum(r["status"] == "running" for r in rows)
+    draft = sum(r["status"] == "draft" for r in rows)
     sev = sum((r["sev"] for r in rows), Counter())
     total = sum(sev.values())
     man = sum(r["man"] or 0 for r in rows)
     pct = round(100 * done / n)
     return f"""
-    <div class="tile"><div class="n">{done} / {n}</div><div class="l">packages documented &middot; {running} in progress</div><div class="bar"><span style="width:{pct}%"></span></div></div>
+    <div class="tile"><div class="n">{done} / {n}</div><div class="l">packages documented &middot; {running} in progress &middot; {draft} drafts waiting</div><div class="bar"><span style="width:{pct}%"></span></div></div>
     <div class="tile"><div class="n">{total}</div><div class="l">findings in documented packages</div>
       <div class="sevbar">{''.join(f'<span class="s{s[1]}">{s} {sev[s]}</span>' for s in SEVS)}</div></div>
     <div class="tile"><div class="n">{man}</div><div class="l">man pages in documented packages</div></div>

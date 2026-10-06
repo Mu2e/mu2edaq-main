@@ -93,10 +93,10 @@ a{color:var(--accent)}
 </header>
 
 <section><div class="summary">
-    <div class="tile"><div class="n">5 / 44</div><div class="l">packages documented &middot; 26 in progress</div><div class="bar"><span style="width:11%"></span></div></div>
-    <div class="tile"><div class="n">59</div><div class="l">findings in documented packages</div>
-      <div class="sevbar"><span class="s1">S1 1</span><span class="s2">S2 16</span><span class="s3">S3 28</span><span class="s4">S4 14</span></div></div>
-    <div class="tile"><div class="n">31</div><div class="l">man pages in documented packages</div></div>
+    <div class="tile"><div class="n">9 / 44</div><div class="l">packages documented &middot; 8 in progress &middot; 6 drafts waiting</div><div class="bar"><span style="width:20%"></span></div></div>
+    <div class="tile"><div class="n">150</div><div class="l">findings in documented packages</div>
+      <div class="sevbar"><span class="s1">S1 2</span><span class="s2">S2 32</span><span class="s3">S3 79</span><span class="s4">S4 37</span></div></div>
+    <div class="tile"><div class="n">72</div><div class="l">man pages in documented packages</div></div>
     <div class="tile"><div class="n">0</div><div class="l">issues filed &middot; all staged for one user-run script</div></div>
 </div></section>
 
@@ -133,46 +133,46 @@ a{color:var(--accent)}
     <tbody>
 <tr class="grp"><th colspan="5">substrate <span class="gc">1 / 2</span></th></tr>
 <tr><td class="mono">mu2edaq-discovery</td><td class="c">A</td><td><span class="chip done">documented</span></td><td><span class="sev s2">S2&times;3</span> <span class="sev s3">S3&times;7</span> <span class="sev s4">S4&times;6</span></td><td class="deps"><span class=muted>none</span></td></tr>
-<tr><td class="mono">mu2edaq-config</td><td class="c">A</td><td><span class="chip prog">agent running</span></td><td></td><td class="deps"></td></tr>
-<tr class="grp"><th colspan="5">monitoring <span class="gc">2 / 8</span></th></tr>
+<tr><td class="mono">mu2edaq-config</td><td class="c">A</td><td><span class="chip part">draft on disk</span></td><td></td><td class="deps"></td></tr>
+<tr class="grp"><th colspan="5">monitoring <span class="gc">3 / 8</span></th></tr>
 <tr><td class="mono">mu2edaq-dashboard</td><td class="c">A</td><td><span class="chip done">documented</span></td><td><span class="sev s1">S1&times;1</span> <span class="sev s2">S2&times;5</span> <span class="sev s3">S3&times;7</span> <span class="sev s4">S4&times;1</span></td><td class="deps">discovery</td></tr>
 <tr><td class="mono">mu2edaq-diskwatcher</td><td class="c">A</td><td><span class="chip done">documented</span></td><td><span class="sev s2">S2&times;1</span> <span class="sev s3">S3&times;4</span> <span class="sev s4">S4&times;3</span></td><td class="deps">discovery, discovery, discovery, diskwatcher, operations</td></tr>
-<tr><td class="mono">mu2edaq-heartbeatmonitor</td><td class="c">A</td><td><span class="chip prog">agent running</span></td><td></td><td class="deps"></td></tr>
+<tr><td class="mono">mu2edaq-heartbeatmonitor</td><td class="c">A</td><td><span class="chip prog">agent running</span></td><td><span class="sev s2">S2&times;2</span> <span class="sev s3">S3&times;8</span> <span class="sev s4">S4&times;3</span></td><td class="deps"></td></tr>
 <tr><td class="mono">mu2edaq-bigredbox</td><td class="c">A</td><td><span class="chip prog">agent running</span></td><td></td><td class="deps"></td></tr>
-<tr><td class="mono">mu2edaq-downtime-logger</td><td class="c">A</td><td><span class="chip prog">agent running</span></td><td></td><td class="deps"></td></tr>
+<tr><td class="mono">mu2edaq-downtime-logger</td><td class="c">A</td><td><span class="chip prog">agent running</span></td><td><span class="sev s2">S2&times;4</span> <span class="sev s3">S3&times;8</span> <span class="sev s4">S4&times;4</span></td><td class="deps"></td></tr>
 <tr><td class="mono">mu2edaq-phone-notification-system</td><td class="c">A</td><td><span class="chip prog">agent running</span></td><td></td><td class="deps"></td></tr>
-<tr><td class="mono">mu2edaq-snapshot-viewer</td><td class="c">A</td><td><span class="chip prog">agent running</span></td><td></td><td class="deps"></td></tr>
-<tr><td class="mono">mu2edaq-trigger-scalers</td><td class="c">A</td><td><span class="chip prog">agent running</span></td><td></td><td class="deps"></td></tr>
+<tr><td class="mono">mu2edaq-snapshot-viewer</td><td class="c">A</td><td><span class="chip prog">agent running</span></td><td><span class="sev s1">S1&times;1</span> <span class="sev s2">S2&times;7</span> <span class="sev s3">S3&times;5</span> <span class="sev s4">S4&times;2</span></td><td class="deps"></td></tr>
+<tr><td class="mono">mu2edaq-trigger-scalers</td><td class="c">A</td><td><span class="chip done">documented</span></td><td><span class="sev s3">S3&times;7</span> <span class="sev s4">S4&times;5</span></td><td class="deps">discovery, controlroom-setup</td></tr>
 <tr class="grp"><th colspan="5">data-movement <span class="gc">1 / 2</span></th></tr>
 <tr><td class="mono">mu2edaq-fts</td><td class="c">A</td><td><span class="chip done">documented</span></td><td><span class="sev s2">S2&times;7</span> <span class="sev s3">S3&times;7</span> <span class="sev s4">S4&times;1</span></td><td class="deps">discovery, controlroom-setup</td></tr>
 <tr><td class="mono">mu2edaq-file-reaper</td><td class="c">A</td><td><span class="chip prog">agent running</span></td><td></td><td class="deps"></td></tr>
-<tr class="grp"><th colspan="5">control-room <span class="gc">1 / 4</span></th></tr>
+<tr class="grp"><th colspan="5">control-room <span class="gc">2 / 4</span></th></tr>
 <tr><td class="mono">mu2edaq-controlcenter</td><td class="c">A</td><td><span class="chip done">documented</span></td><td><span class="sev s3">S3&times;3</span> <span class="sev s4">S4&times;3</span></td><td class="deps">dashboard, diskwatcher, heartbeatmonitor, fts, discovery</td></tr>
-<tr><td class="mono">mu2edaq-desktop</td><td class="c">A</td><td><span class="chip prog">agent running</span></td><td></td><td class="deps"></td></tr>
+<tr><td class="mono">mu2edaq-desktop</td><td class="c">A</td><td><span class="chip done">documented</span></td><td><span class="sev s2">S2&times;2</span> <span class="sev s3">S3&times;5</span> <span class="sev s4">S4&times;2</span></td><td class="deps">controlcenter, dashboard, bigredbox, downtime-logger, diskwatcher, fts, heartbeatmonitor, resource-manager, runlog-db, trigger-scalers, dataformat-viewer, CFOControl</td></tr>
 <tr><td class="mono">mu2edaq-controlroom-setup</td><td class="c">A</td><td><span class="chip prog">agent running</span></td><td></td><td class="deps"></td></tr>
 <tr><td class="mono">mu2edaq-controlroom</td><td class="c">A</td><td><span class="chip prog">agent running</span></td><td></td><td class="deps"></td></tr>
-<tr class="grp"><th colspan="5">network-arbitration <span class="gc">0 / 4</span></th></tr>
-<tr><td class="mono">mu2edaq-reverse-proxy</td><td class="c">A</td><td><span class="chip prog">agent running</span></td><td></td><td class="deps"></td></tr>
-<tr><td class="mono">mu2edaq-resource-manager</td><td class="c">A</td><td><span class="chip prog">agent running</span></td><td></td><td class="deps"></td></tr>
-<tr><td class="mono">mu2edaq-cluster-tools</td><td class="c">A</td><td><span class="chip prog">agent running</span></td><td></td><td class="deps"></td></tr>
-<tr><td class="mono">mu2edaq-commandline-tools</td><td class="c">A</td><td><span class="chip prog">agent running</span></td><td></td><td class="deps"></td></tr>
+<tr class="grp"><th colspan="5">network-arbitration <span class="gc">2 / 4</span></th></tr>
+<tr><td class="mono">mu2edaq-reverse-proxy</td><td class="c">A</td><td><span class="chip done">documented</span></td><td><span class="sev s2">S2&times;1</span> <span class="sev s3">S3&times;7</span> <span class="sev s4">S4&times;6</span></td><td class="deps">discovery</td></tr>
+<tr><td class="mono">mu2edaq-resource-manager</td><td class="c">A</td><td><span class="chip done">documented</span></td><td><span class="sev s3">S3&times;11</span> <span class="sev s4">S4&times;1</span></td><td class="deps">discovery, controlroom-setup</td></tr>
+<tr><td class="mono">mu2edaq-cluster-tools</td><td class="c">A</td><td><span class="chip part">draft on disk</span></td><td></td><td class="deps"></td></tr>
+<tr><td class="mono">mu2edaq-commandline-tools</td><td class="c">A</td><td><span class="chip part">draft on disk</span></td><td></td><td class="deps"></td></tr>
 <tr class="grp"><th colspan="5">identity <span class="gc">0 / 2</span></th></tr>
-<tr><td class="mono">mu2edaq-kerberos</td><td class="c">A</td><td><span class="chip prog">agent running</span></td><td></td><td class="deps"></td></tr>
-<tr><td class="mono">Bootstrap</td><td class="c">A</td><td><span class="chip prog">agent running</span></td><td></td><td class="deps"></td></tr>
+<tr><td class="mono">mu2edaq-kerberos</td><td class="c">A</td><td><span class="chip part">draft on disk</span></td><td></td><td class="deps"></td></tr>
+<tr><td class="mono">Bootstrap</td><td class="c">A</td><td><span class="chip todo">not started</span></td><td></td><td class="deps"></td></tr>
 <tr class="grp"><th colspan="5">operations <span class="gc">0 / 7</span></th></tr>
-<tr><td class="mono">mu2edaq-operations</td><td class="c">A</td><td><span class="chip prog">agent running</span></td><td></td><td class="deps"></td></tr>
-<tr><td class="mono">mu2edaq-power-recovery</td><td class="c">A</td><td><span class="chip prog">agent running</span></td><td></td><td class="deps"></td></tr>
-<tr><td class="mono">mu2edaq-shifter-tools</td><td class="c">A</td><td><span class="chip prog">agent running</span></td><td></td><td class="deps"></td></tr>
-<tr><td class="mono">mu2edaq-CFOControl</td><td class="c">A</td><td><span class="chip prog">agent running</span></td><td></td><td class="deps"></td></tr>
-<tr><td class="mono">mu2edaq-runlog-db</td><td class="c">A</td><td><span class="chip prog">agent running</span></td><td></td><td class="deps"></td></tr>
-<tr><td class="mono">mu2edaq-dataformat-viewer</td><td class="c">A</td><td><span class="chip prog">agent running</span></td><td></td><td class="deps"></td></tr>
-<tr><td class="mono">mu2edaq-kpp-scripts</td><td class="c">C</td><td><span class="chip prog">agent running</span></td><td></td><td class="deps"></td></tr>
+<tr><td class="mono">mu2edaq-operations</td><td class="c">A</td><td><span class="chip part">draft on disk</span></td><td></td><td class="deps"></td></tr>
+<tr><td class="mono">mu2edaq-power-recovery</td><td class="c">A</td><td><span class="chip todo">not started</span></td><td></td><td class="deps"></td></tr>
+<tr><td class="mono">mu2edaq-shifter-tools</td><td class="c">A</td><td><span class="chip todo">not started</span></td><td></td><td class="deps"></td></tr>
+<tr><td class="mono">mu2edaq-CFOControl</td><td class="c">A</td><td><span class="chip part">draft on disk</span></td><td></td><td class="deps"></td></tr>
+<tr><td class="mono">mu2edaq-runlog-db</td><td class="c">A</td><td><span class="chip todo">not started</span></td><td></td><td class="deps"></td></tr>
+<tr><td class="mono">mu2edaq-dataformat-viewer</td><td class="c">A</td><td><span class="chip todo">not started</span></td><td></td><td class="deps"></td></tr>
+<tr><td class="mono">mu2edaq-kpp-scripts</td><td class="c">C</td><td><span class="chip todo">not started</span></td><td></td><td class="deps"></td></tr>
 <tr class="grp"><th colspan="5">artdaq-data-path <span class="gc">0 / 5</span></th></tr>
 <tr><td class="mono">artdaq-core-mu2e</td><td class="c">B</td><td><span class="chip todo">not started</span></td><td></td><td class="deps"></td></tr>
 <tr><td class="mono">artdaq-mu2e</td><td class="c">B</td><td><span class="chip todo">not started</span></td><td></td><td class="deps"></td></tr>
 <tr><td class="mono">mu2e-pcie-utils</td><td class="c">B</td><td><span class="chip todo">not started</span></td><td></td><td class="deps"></td></tr>
-<tr><td class="mono">mu2ebintools</td><td class="c">A</td><td><span class="chip prog">agent running</span></td><td></td><td class="deps"></td></tr>
-<tr><td class="mono">mu2e-tdaq-suite</td><td class="c">C</td><td><span class="chip prog">agent running</span></td><td></td><td class="deps"></td></tr>
+<tr><td class="mono">mu2ebintools</td><td class="c">A</td><td><span class="chip todo">not started</span></td><td></td><td class="deps"></td></tr>
+<tr><td class="mono">mu2e-tdaq-suite</td><td class="c">C</td><td><span class="chip todo">not started</span></td><td></td><td class="deps"></td></tr>
 <tr class="grp"><th colspan="5">otsdaq-plugins <span class="gc">0 / 10</span></th></tr>
 <tr><td class="mono">otsdaq-mu2e</td><td class="c">B</td><td><span class="chip todo">not started</span></td><td></td><td class="deps"></td></tr>
 <tr><td class="mono">otsdaq-mu2e-config</td><td class="c">B</td><td><span class="chip todo">not started</span></td><td></td><td class="deps"></td></tr>
@@ -239,7 +239,7 @@ a{color:var(--accent)}
       <tr><td><code>doc/</code> vs <code>docs/</code></td><td>Kept as found. In the otsdaq family <code>doc/</code> is wired into the Doxygen build.</td></tr>
       <tr><td>Issue labels</td><td>One <code>mega-review</code> label; severity in the body. A fingerprint without line numbers lets a re-run skip what is already filed.</td></tr>
       <tr><td><code>--delete</code> on the shifter publish</td><td>Not added. <code>/online/</code> is the live site root and may hold content this repo does not own.</td></tr>
-      <tr><td>Agents stopped mid-run</td><td>The first wave ran on a provider with a monthly token cap and seven agents died. Their partial files are being audited and completed, not discarded.</td></tr>
+      <tr><td>Agents stopped mid-run</td><td>Twice: seven agents at the old provider&rsquo;s monthly token cap, then thirteen at a session usage limit. Their drafts are audited and completed, not discarded. Agents now commit each file as soon as it is verified, and fewer run at once, so a cutoff costs at most one file per agent.</td></tr>
     </tbody>
   </table></div>
 </section>

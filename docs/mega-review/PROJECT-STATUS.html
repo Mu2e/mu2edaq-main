@@ -93,9 +93,9 @@ a{color:var(--accent)}
 </header>
 
 <section><div class="summary">
-    <div class="tile"><div class="n">27 / 44</div><div class="l">packages documented &middot; 7 in progress &middot; 0 drafts waiting</div><div class="bar"><span style="width:61%"></span></div></div>
-    <div class="tile"><div class="n">319</div><div class="l">findings in documented packages</div>
-      <div class="sevbar"><span class="s1">S1 7</span><span class="s2">S2 51</span><span class="s3">S3 176</span><span class="s4">S4 85</span></div></div>
+    <div class="tile"><div class="n">28 / 44</div><div class="l">packages documented &middot; 8 in progress &middot; 0 drafts waiting</div><div class="bar"><span style="width:64%"></span></div></div>
+    <div class="tile"><div class="n">320</div><div class="l">findings in documented packages</div>
+      <div class="sevbar"><span class="s1">S1 7</span><span class="s2">S2 51</span><span class="s3">S3 176</span><span class="s4">S4 86</span></div></div>
     <div class="tile"><div class="n">262</div><div class="l">man pages in documented packages</div></div>
     <div class="tile"><div class="n">0</div><div class="l">issues filed &middot; all staged for one user-run script</div></div>
 </div></section>
@@ -104,6 +104,7 @@ a{color:var(--accent)}
   <h2>Needs you</h2>
   <div class="act">
     <p><strong>The live pager's admin pages are open.</strong> <code>org.mu2edaq.notify-server</code> is running under launchd from this checkout with <code>config/notify-server.yaml</code>, where OIDC is off, and <code>require_login</code> does nothing when OIDC is off (<code>auth.py:97</code>). Tested with that config: anonymous requests can enroll a device or delete the <code>all-phones</code> destination, silencing every page. The live endpoint was not probed. Turning OIDC on, or restricting the proxy to the API paths, closes it.</p>
+    <p><strong>A stale copy can overwrite the corrected shifter site.</strong> <code>mu2edaq-operations/shifter/deploy.sh</code> rsyncs to the same live path as <code>mu2edaq-documentation</code>. Running it publishes the July copy over the corrected pages. Nobody should run it; replacing that directory with a pointer README removes the hazard and needs your approval.</p>
     <p><strong>Public issue with a stub body.</strong> <a href="https://github.com/Mu2e/mu2edaq-discovery/issues/8">Mu2e/mu2edaq-discovery#8</a> was created by a review agent with the body <code>test</code> before GitHub writes were blocked. The filing script's first action replaces it with the real write-up.</p>
     <p><strong>Filing script.</strong> <code>docs/mega-review/issues/file-issues.sh</code> prints the plan; <code>--go</code> files it. It checks each finding's fingerprint on GitHub first, so it is safe to re-run. Run it with the <code>!</code> prefix &mdash; the session classifier denies GitHub writes to agents.</p>
     <p><strong>Security-class findings on public repos.</strong> Filing the dashboard S1 and the fts secret-exposure S2 as public issues discloses them. Consider holding those two (<code>--repo</code> lets you file repo by repo) or using a private security advisory.</p>
@@ -168,12 +169,12 @@ a{color:var(--accent)}
 <tr><td class="mono">mu2edaq-runlog-db</td><td class="c">A</td><td><span class="chip done">documented</span></td><td><span class="sev s1">S1&times;1</span> <span class="sev s2">S2&times;5</span> <span class="sev s3">S3&times;5</span> <span class="sev s4">S4&times;2</span></td><td class="deps">discovery, otsdaq-mu2e</td></tr>
 <tr><td class="mono">mu2edaq-dataformat-viewer</td><td class="c">A</td><td><span class="chip prog">agent running</span></td><td></td><td class="deps"></td></tr>
 <tr><td class="mono">mu2edaq-kpp-scripts</td><td class="c">C</td><td><span class="chip done">documented</span></td><td><span class="sev s4">S4&times;1</span></td><td class="deps"><span class=muted>none</span></td></tr>
-<tr class="grp"><th colspan="5">artdaq-data-path <span class="gc">1 / 5</span></th></tr>
-<tr><td class="mono">artdaq-core-mu2e</td><td class="c">B</td><td><span class="chip todo">not started</span></td><td></td><td class="deps"></td></tr>
-<tr><td class="mono">artdaq-mu2e</td><td class="c">B</td><td><span class="chip todo">not started</span></td><td></td><td class="deps"></td></tr>
+<tr class="grp"><th colspan="5">artdaq-data-path <span class="gc">2 / 5</span></th></tr>
+<tr><td class="mono">artdaq-core-mu2e</td><td class="c">B</td><td><span class="chip prog">agent running</span></td><td></td><td class="deps"></td></tr>
+<tr><td class="mono">artdaq-mu2e</td><td class="c">B</td><td><span class="chip prog">agent running</span></td><td></td><td class="deps"></td></tr>
 <tr><td class="mono">mu2e-pcie-utils</td><td class="c">B</td><td><span class="chip todo">not started</span></td><td></td><td class="deps"></td></tr>
 <tr><td class="mono">mu2ebintools</td><td class="c">A</td><td><span class="chip done">documented</span></td><td><span class="sev s3">S3&times;2</span> <span class="sev s4">S4&times;3</span></td><td class="deps"><span class=muted>none</span></td></tr>
-<tr><td class="mono">mu2e-tdaq-suite</td><td class="c">C</td><td><span class="chip prog">agent running</span></td><td></td><td class="deps"></td></tr>
+<tr><td class="mono">mu2e-tdaq-suite</td><td class="c">C</td><td><span class="chip done">documented</span></td><td><span class="sev s4">S4&times;1</span></td><td class="deps"><span class=muted>none</span></td></tr>
 <tr class="grp"><th colspan="5">otsdaq-plugins <span class="gc">0 / 10</span></th></tr>
 <tr><td class="mono">otsdaq-mu2e</td><td class="c">B</td><td><span class="chip prog">agent running</span></td><td></td><td class="deps"></td></tr>
 <tr><td class="mono">otsdaq-mu2e-config</td><td class="c">B</td><td><span class="chip prog">agent running</span></td><td></td><td class="deps"></td></tr>

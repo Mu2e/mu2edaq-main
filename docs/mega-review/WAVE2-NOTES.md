@@ -107,3 +107,26 @@ Also: PWR-004 — `mu2e-mgr-01` is in power-recovery's topology but missing from
 `nodes_config.yaml` (the only difference between those two files). PWR-012 corrects the brief: power-recovery
 does **not** pass `--org mu2e`; the organisation comes from `VAULT_ORG` or mu2edaq-kerberos's default.
 power-sequence skips 12 MC-2 inventory nodes (10 with BMCs); only `trk-15..18` is recorded as deliberate.
+
+## From the operations / shifter-tools review (2026-10-06)
+
+- **Foreign commit on the review branch.** `mu2edaq-shifter-tools` `4cc46ad` (2026-10-06 13:05) black-formats
+  `tests/conftest.py` and `tests/test_tools.py`; made by another session before this review ran. Decide with the
+  owner whether it rides in the review PR or is moved to its own branch before Wave 4.
+- **Live-site overwrite hazard.** `mu2edaq-operations/shifter/deploy.sh` rsyncs to the same path as
+  `mu2edaq-documentation` (`mu2egpvm02:/web/sites/m/mu2e-exp.fnal.gov/htdocs/online/`). Running it would publish
+  the July copy over the corrected site. Raises the urgency of OPS-008 (pointer README) — surface to the user.
+- **IPMI safety, calibrate together.** PWR-001 (S1: `mu2e-ipmi-tool` misses the two-word `power off` alias and
+  skips dry-run and protection) and OPS-003 (S3: `mu2e_ipmi.sh` spares core nodes only for the exact string
+  `chassis power off`, so `power cycle|reset|soft` hit both gateways, dcs-01 and mgr-01). Cycling the gateways
+  cuts all remote access to MC-2; consider OPS-003 at S2 when filing. power-recovery passes the BMC password on
+  stdin (`ipmitool -E`), so OPS-002's argv exposure does not apply there.
+- **Two more topology copies:** operations `scripts/node_list.sh` (used by every shell script; differs from
+  `nodes_config.yaml`, which only the Python tools read) and shifter-tools `data/daq_nodes.json` (30 of 38 names
+  do not resolve). Total is now eight.
+- **Port 1973** is only ever printed (`daq-read-config resource-manager-port`); nothing connects to it. RM-008
+  owns it; shifter-tools appended evidence.
+- **STM / calo setup argument.** shifter-tools' example passes `calorimeter`; `setup_ots.sh` accepts only `calo`
+  (ST-007). The otsdaq-mu2e-config review is checking what `setup_ots.sh` accepts for STM.
+- No tunnel forwards :8443 on either gateway — no evidence for the OTS gateway01/02 dispute from the tunnels.
+- ST-011: `tunnels.yaml` gives gateway01 and gateway02 the same offset, so only one binds.

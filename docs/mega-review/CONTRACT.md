@@ -380,3 +380,16 @@ pushes submodules first and the superproject gitlink last.
    - Cluster topology now has **four** disagreeing copies: diskwatcher 14 trk / 8 calo;
      operations `nodes_config.yaml` and power-recovery `topology.yaml` 18 / 14;
      power-recovery `power-sequence.yaml` 14 / 11.
+
+## 10. Commit as you go (added after the second mass cutoff)
+
+Two waves of agents were terminated mid-run by usage limits, losing every uncommitted file.
+**Commit each deliverable as soon as it is verified**, in this order, one commit each:
+
+1. man pages (after `mandoc -T lint` and `groff -z` pass)
+2. `ARCHITECTURE.md` + `INTERFACES.md`
+3. `OPERATIONS.md` / README / INSTALL, where required
+4. `ISSUES-PENDING.md` + `package.yaml` (last, so the manifest's `findings[]` matches the staged issues)
+
+The tracker counts a package as done only when `package.yaml` is committed, so commit it last.
+If you are resuming a draft, first commit any draft file you have verified as correct, then continue.

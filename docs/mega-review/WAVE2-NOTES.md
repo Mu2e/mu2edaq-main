@@ -75,3 +75,19 @@ code defaults + YAML + start-script exports that each disagree.
   `mu2e-krb-cron.py` as the remedy: controlroom-setup (CRS-008), reverse-proxy, and the superproject.
 - `mu2edaq-controlroom` cron (CR-002) `kdestroy`s the operator's personal ticket; CR-003: keytab paths hard-coded to
   one user's home, and `GetTicket.sh` is configured for a DUNE principal.
+
+## From the identity review (2026-10-06)
+
+- **Wave 4 hazard — mu2edaq-kerberos.** The review branch sits on `66e7b7f` (the three never-pushed commits
+  `f89d521`, `8a1ca5a`, `66e7b7f`, written on `feature/standards-cleanup`). Local `main` has since advanced to
+  `00724ad` (v1.2.0), 5 commits ahead of `origin/main`, none pushed. v1.1.0 already closes the signal, KRB-012 and
+  KRB-013 gaps on the native paths. Before pushing: decide with the owner whether to rebase the review commits onto
+  `main` and re-validate each finding against v1.2.0 (KRB-001 is confirmed still present at v1.2.0 line 350), and
+  note that pushing the branch publishes those three commits.
+- `mu2edaq-power-recovery/src/.../creds/ticketsource.py:13-15` says `vault-client identities` needs no Vault token;
+  it does. `vault-client list` is the token-free command. Belongs to power-recovery — check its review caught it.
+- **BOOT-001 (S2):** Bootstrap's default `Host *` sets `ForwardAgent yes` and `ForwardX11Trusted yes`, and the
+  `*.fnal.gov` block delegates GSSAPI credentials, all reaching shared `mu2edaq`/`mu2eshift`/`mu2edcs` accounts.
+  Cross-check against controlroom-setup's CRS-007 (credentials delegated into shared accounts) — same pattern.
+- Bootstrap has no ssh entries for `g2gateway01` or `mu2e-mc1-worker-NN`; cluster-tools routes `mu2e-dl-01` directly
+  while Bootstrap jumps — a routing disagreement between the two ssh-config sources.

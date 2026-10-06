@@ -1,26 +1,50 @@
 # Hand-maintained orchestration state for the tracker. Everything else on the
 # page is derived from the package manifests (<pkg>/<doc|docs>/package.yaml).
 updated: 2026-10-06
-wave: "1b"
-running:            # packages with a live review agent
-  - mu2edaq-file-reaper
-  - mu2edaq-downtime-logger
-  - mu2edaq-phone-notification-system
-  - mu2edaq-reverse-proxy
-  - mu2edaq-cluster-tools
-  - mu2edaq-resource-manager
-  - mu2edaq-commandline-tools
-  - mu2edaq-bigredbox
-  - mu2edaq-heartbeatmonitor
-  - mu2edaq-desktop
-  - mu2edaq-controlroom-setup
-  - mu2edaq-controlroom
-  - mu2edaq-snapshot-viewer
-  - mu2edaq-trigger-scalers
+wave: 1b
+running:
+- Bootstrap
+- mu2e-tdaq-suite
+- mu2ebintools
+- mu2edaq-CFOControl
+- mu2edaq-bigredbox
+- mu2edaq-cluster-tools
+- mu2edaq-commandline-tools
+- mu2edaq-config
+- mu2edaq-controlroom
+- mu2edaq-controlroom-setup
+- mu2edaq-dataformat-viewer
+- mu2edaq-desktop
+- mu2edaq-downtime-logger
+- mu2edaq-file-reaper
+- mu2edaq-heartbeatmonitor
+- mu2edaq-kerberos
+- mu2edaq-kpp-scripts
+- mu2edaq-operations
+- mu2edaq-phone-notification-system
+- mu2edaq-power-recovery
+- mu2edaq-resource-manager
+- mu2edaq-reverse-proxy
+- mu2edaq-runlog-db
+- mu2edaq-shifter-tools
+- mu2edaq-snapshot-viewer
+- mu2edaq-trigger-scalers
 waves:
-  - {name: "0 Setup", scope: "branches, mkdocs toolchain, review contract, quarantine record, CI guard", status: done}
-  - {name: "1a Shifter docs", scope: "fix the published operator site", status: done}
-  - {name: "1b Packages", scope: "per-package review, manifest, docs, man pages", status: prog}
-  - {name: "2 Cross-cutting", scope: "ports, topology, inventory duplication, cross-repo defects, filed once each", status: todo}
-  - {name: "3 Aggregation", scope: "daq-expert site and daq-expert-markdown corpus from the manifests", status: todo}
-  - {name: "4 Verify and ship", scope: "strict builds, man lint, parity checks, pushes, PRs", status: todo}
+- name: 0 Setup
+  scope: branches, mkdocs toolchain, review contract, quarantine record, CI guard
+  status: done
+- name: 1a Shifter docs
+  scope: fix the published operator site
+  status: done
+- name: 1b Packages
+  scope: per-package review, manifest, docs, man pages
+  status: prog
+- name: 2 Cross-cutting
+  scope: ports, topology, inventory duplication, cross-repo defects, filed once each
+  status: todo
+- name: 3 Aggregation
+  scope: daq-expert site and daq-expert-markdown corpus from the manifests
+  status: todo
+- name: 4 Verify and ship
+  scope: strict builds, man lint, parity checks, pushes, PRs
+  status: todo

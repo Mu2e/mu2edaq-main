@@ -3,256 +3,247 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mu2e DAQ Mega Review Tracker</title>
+<title>Mu2e DAQ Mega Review</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
+/* Layout: one 1000px reading column; summary tiles, then the per-package ledger,
+   then curated findings and decisions. House style of the mu2edaq trackers. */
 :root{
   --bg:#F5F7F8; --surface:#FFFFFF; --ink:#1B2329; --muted:#5B6873; --line:#D9E0E5;
-  --accent:#2E6F8E; --accent-ink:#FFFFFF; --soft:#E6EEF3;
-  --good:#2F8F5B; --warn:#C98A1B; --crit:#C4443A; --todo:#8A97A1;
+  --accent:#2E6F8E; --soft:#E6EEF3;
+  --good:#2F8F5B; --warn:#C98A1B; --crit:#C4443A; --todo:#7A8792;
   --good-bg:#E4F3EA; --warn-bg:#FBF1DB; --crit-bg:#F9E3E1; --todo-bg:#EDF0F2; --prog-bg:#DFEBF2;
+  --s1:#B3261E; --s2:#B86E00; --s3:#2E6F8E; --s4:#6B7883;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
   --bg:#12181D; --surface:#1A222A; --ink:#E6ECF0; --muted:#98A6B1; --line:#2C3740;
-  --accent:#6FB1D0; --accent-ink:#0F1A21; --soft:#1F2C35;
-  --good:#5FC38A; --warn:#E3AB45; --crit:#E5736A; --todo:#7F8D97;
+  --accent:#6FB1D0; --soft:#1F2C35;
+  --good:#5FC38A; --warn:#E3AB45; --crit:#E5736A; --todo:#8D9AA4;
   --good-bg:#1B3327; --warn-bg:#3A2E14; --crit-bg:#3C1F1D; --todo-bg:#222B31; --prog-bg:#1B3340;
+  --s1:#F08A80; --s2:#E8B04F; --s3:#7DB8D6; --s4:#9AA7B1; color-scheme:dark;
 }}
 :root[data-theme="dark"]{
   --bg:#12181D; --surface:#1A222A; --ink:#E6ECF0; --muted:#98A6B1; --line:#2C3740;
-  --accent:#6FB1D0; --accent-ink:#0F1A21; --soft:#1F2C35;
-  --good:#5FC38A; --warn:#E3AB45; --crit:#E5736A; --todo:#7F8D97;
+  --accent:#6FB1D0; --soft:#1F2C35;
+  --good:#5FC38A; --warn:#E3AB45; --crit:#E5736A; --todo:#8D9AA4;
   --good-bg:#1B3327; --warn-bg:#3A2E14; --crit-bg:#3C1F1D; --todo-bg:#222B31; --prog-bg:#1B3340;
+  --s1:#F08A80; --s2:#E8B04F; --s3:#7DB8D6; --s4:#9AA7B1; color-scheme:dark;
 }
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font:15px/1.55 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding:0 20px;padding-block:32px 64px;margin:0}
-.wrap{max-width:960px;margin:0 auto;display:grid;gap:36px}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans);margin:0;padding:0 16px;padding-block:32px 64px}
+.wrap{max-width:1000px;margin:0 auto;display:grid;gap:40px}
 header{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between;border-bottom:2px solid var(--accent);padding-bottom:16px}
+header > div{min-width:0}
 h1{font-size:28px;font-weight:600;margin:0;letter-spacing:-.01em;text-wrap:balance}
-.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
-.meta{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:var(--muted);display:grid;gap:2px;text-align:right}
 h2{font-size:18px;font-weight:600;margin:0 0 12px;text-wrap:balance}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.meta{font-family:var(--mono);font-size:13px;color:var(--muted);display:grid;gap:2px;text-align:right}
 p{margin:0 0 10px;max-width:68ch}
-table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);font-size:14px}
-th,td{padding:9px 12px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
-th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500;border-top:0;background:var(--soft)}
-td.mono,.mono{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+.note{font-size:13px;color:var(--muted)}
+code{font-family:var(--mono);font-size:12.5px;background:var(--soft);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+section{min-width:0}
 .scroll{overflow-x:auto}
-.chip{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:500;letter-spacing:.02em;white-space:nowrap}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);font-size:14px}
+th,td{padding:8px 12px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
+thead th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500;border-top:0;background:var(--soft)}
+tr.grp th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:600;background:var(--bg);padding-top:14px}
+.gc{font-family:var(--mono);color:var(--muted);font-weight:500;letter-spacing:0;margin-left:6px}
+.mono{font-family:var(--mono);font-size:13px}
+.c{text-align:center}
+.deps{font-size:13px;color:var(--muted)}
+.muted{color:var(--muted)}
+.chip{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
 .done{background:var(--good-bg);color:var(--good)} .prog{background:var(--prog-bg);color:var(--accent)}
 .todo{background:var(--todo-bg);color:var(--todo)} .fail{background:var(--crit-bg);color:var(--crit)} .part{background:var(--warn-bg);color:var(--warn)}
-.bar{height:10px;background:var(--soft);border-radius:5px;overflow:hidden;margin-top:6px}
-.bar span{display:block;height:100%;background:var(--accent)}
-.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.tile{background:var(--surface);border:1px solid var(--line);padding:14px 16px}
-.tile .n{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:26px;font-weight:500;font-variant-numeric:tabular-nums}
+.sev{display:inline-block;font-family:var(--mono);font-size:12px;font-weight:500;margin-right:6px;white-space:nowrap}
+.s1{color:var(--s1)} .s2{color:var(--s2)} .s3{color:var(--s3)} .s4{color:var(--s4)}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.tile{background:var(--surface);border:1px solid var(--line);padding:14px 16px;display:grid;gap:4px;align-content:start}
+.tile .n{font-family:var(--mono);font-size:26px;font-weight:500;font-variant-numeric:tabular-nums}
 .tile .l{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.note{font-size:13px;color:var(--muted)}
-ul{margin:0;padding-left:20px} li{margin:2px 0}
-code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px;background:var(--soft);padding:1px 5px;border-radius:3px}
-@media (max-width:600px){ .meta{text-align:left} header{align-items:flex-start} }
+.sevbar{display:flex;flex-wrap:wrap;gap:4px 10px;font-family:var(--mono);font-size:12px;font-weight:500}
+.bar{height:8px;background:var(--soft);border-radius:4px;overflow:hidden;margin-top:4px}
+.bar span{display:block;height:100%;background:var(--accent)}
+.finding{display:grid;grid-template-columns:44px 1fr;gap:4px 14px;padding:12px 0;border-top:1px solid var(--line)}
+.finding:first-of-type{border-top:0}
+.finding .sv{font-family:var(--mono);font-weight:600;font-size:13px}
+.finding .pk{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.finding p{margin:2px 0 0}
+.panel{background:var(--surface);border:1px solid var(--line);padding:4px 16px}
+.act{border-left:3px solid var(--warn);background:var(--surface);padding:12px 16px;display:grid;gap:6px}
+ul{margin:0;padding-left:20px} li{margin:3px 0}
+a{color:var(--accent)}
+@media (max-width:600px){ .meta{text-align:left} th,td{padding:7px 9px} }
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
   <div>
-    <p class="eyebrow">Mu2e DAQ &middot; mu2edaq-main</p>
-    <h1>September Mega Review Tracker</h1>
+    <p class="eyebrow">Mu2e DAQ &middot; mu2edaq-main &middot; branch mu2e-sept-mega-review</p>
+    <h1>Mu2e DAQ Mega Review</h1>
   </div>
   <div class="meta">
-    <span>branch mu2e-sept-mega-review</span>
-    <span>updated 2026-09-30 &middot; wave 1b, 8 agents running</span>
-    <span>45 packages &middot; ~277 kLOC</span>
+    <span>updated 2026-10-06 &middot; wave 1b</span>
+    <span>44 packages &middot; ~277 kLOC</span>
+    <span>nothing pushed &middot; nothing filed</span>
   </div>
 </header>
 
+<section><div class="summary">
+    <div class="tile"><div class="n">5 / 44</div><div class="l">packages documented &middot; 14 in progress</div><div class="bar"><span style="width:11%"></span></div></div>
+    <div class="tile"><div class="n">59</div><div class="l">findings in documented packages</div>
+      <div class="sevbar"><span class="s1">S1 1</span><span class="s2">S2 16</span><span class="s3">S3 28</span><span class="s4">S4 14</span></div></div>
+    <div class="tile"><div class="n">31</div><div class="l">man pages in documented packages</div></div>
+    <div class="tile"><div class="n">0</div><div class="l">issues filed &middot; all staged for one user-run script</div></div>
+</div></section>
+
 <section>
-  <div class="summary">
-    <div class="tile"><div class="n">3 / 45</div><div class="l">packages documented</div><div class="bar"><span style="width:7%"></span></div></div>
-    <div class="tile"><div class="n">37</div><div class="l">findings &middot; 1 S1 &middot; 13 S2 &middot; 18 S3 &middot; 5 S4</div></div>
-    <div class="tile"><div class="n">20</div><div class="l">man pages written or relocated</div></div>
-    <div class="tile"><div class="n">0 / 44</div><div class="l">issues filed &middot; all staged locally</div></div>
+  <h2>Needs you</h2>
+  <div class="act">
+    <p><strong>Public issue with a stub body.</strong> <a href="https://github.com/Mu2e/mu2edaq-discovery/issues/8">Mu2e/mu2edaq-discovery#8</a> was created by a review agent with the body <code>test</code> before GitHub writes were blocked. The filing script's first action replaces it with the real write-up.</p>
+    <p><strong>Filing script.</strong> <code>docs/mega-review/issues/file-issues.sh</code> prints the plan; <code>--go</code> files it. It checks each finding's fingerprint on GitHub first, so it is safe to re-run. Run it with the <code>!</code> prefix &mdash; the session classifier denies GitHub writes to agents.</p>
+    <p><strong>Security-class findings on public repos.</strong> Filing the dashboard S1 and the fts secret-exposure S2 as public issues discloses them. Consider holding those two (<code>--repo</code> lets you file repo by repo) or using a private security advisory.</p>
+    <p><strong>Three operator-procedure facts</strong> only an expert can settle: the OTS gateway host, the calorimeter node range, and the CRV-named STM bitstream. Each is flagged on the live shifter pages.</p>
   </div>
-  <p class="note">Issue filing is blocked by the session permission classifier. Every finding is staged
-  paste-ready in its package's <code>ISSUES-PENDING.md</code> with a line-number-independent fingerprint,
-  so filing later will not duplicate.</p>
-</section>
-
-<section>
-  <h2>Findings so far</h2>
-  <div class="scroll"><table>
-    <thead><tr><th>Sev</th><th>Package</th><th>Finding</th><th>Verified</th></tr></thead>
-    <tbody>
-      <tr><td><span class="chip fail">S1</span></td><td class="mono">dashboard</td><td><code>POST /api/clear</code> is unauthenticated <code>DELETE FROM messages</code>, on a <code>0.0.0.0</code> bind with <code>cors_allowed_origins="*"</code>. Any page a shifter opens can erase the run's message history with one <code>fetch</code>; the confirm dialog is client-side only.</td><td><span class="chip done">read the route myself</span></td></tr>
-      <tr><td><span class="chip part">S2</span></td><td class="mono">dashboard</td><td>ZMQ bind failure kills the listener thread but the web server still starts. You get a dashboard that answers every API call, shows a connected indicator, and never receives another message &mdash; and <code>/about</code> renders the configured bind string, so it stays reassuring.</td><td>agent</td></tr>
-      <tr><td><span class="chip part">S2</span></td><td class="mono">dashboard &rarr; downtime-logger</td><td>downtime-logger opens <code>ZMQ_SUB</code> against the dashboard's <code>ZMQ_PULL</code>. SUB cannot pair with PULL, and the payload grammars differ too. Claimed effect: the watchdog reports DAQ permanently DOWN with a plausible reason.</td><td><span class="chip prog">being checked from the other side</span></td></tr>
-      <tr><td><span class="chip part">S2</span></td><td class="mono">dashboard</td><td>SQLite without WAL or busy timeout; a 1 s browser poll does a full <code>GROUP BY</code> per browser per second, blocking the writer. A locked insert raises, is swallowed, and the message is lost.</td><td>agent</td></tr>
-      <tr><td><span class="chip part">S2</span></td><td class="mono">dashboard</td><td>No <code>ZMQ_SNDTIMEO</code> anywhere: <code>zmq_send</code> blocks indefinitely past the high-water mark, so a DAQ component embedding the sender stalls when the dashboard is down. A monitoring transport that can hang what it monitors.</td><td>agent</td></tr>
-      <tr><td><span class="chip part">S2</span></td><td class="mono">dashboard</td><td><code>--config</code> defaults to a file that does not exist; the compiled-in fallbacks then disagree with the shipped config on web port and <code>counts_source</code>.</td><td>agent</td></tr>
-      <tr><td><span class="chip part">S2</span></td><td class="mono">diskwatcher</td><td>An 8,815-line access log is committed at <code>config/mu2edaq-diskwatcher.log</code> &mdash; already tracked, so the <code>*.log</code> ignore rule cannot help. Ships to all 28 nodes and sits where operators read node state.</td><td>agent</td></tr>
-      <tr><td><span class="chip part">S2</span></td><td class="mono">fts</td><td><code>StrictHostKeyChecking=no</code> on the <strong>verifier's</strong> ssh (<code>verifier.py:57</code>). That call is the sole integrity gate before deletion: anything answering on the destination address returns an arbitrary digest, and the only local copy is then unlinked. Materially worse than the same flag on the transfer itself.</td><td><span class="chip done">read it myself</span></td></tr>
-      <tr><td><span class="chip part">S2</span></td><td class="mono">fts</td><td><code>POST /file/&lt;id&gt;/mark-ready</code> sets <code>ready_for_deletion=True</code> together with <code>checksum_verified=False</code> &mdash; a route that authorizes deletion while recording that verification never happened. In <code>immediate</code> mode (every shipped config) the cleaner unlinks one interval later.</td><td><span class="chip done">read the route myself</span></td></tr>
-      <tr><td><span class="chip part">S2</span></td><td class="mono">fts</td><td><code>files.filepath</code> is UNIQUE and the poller skips tracked non-<code>COMPLETED</code> rows, including <code>DELETED</code>. A file reappearing at a previously-shipped path is never transferred and never reported &mdash; and the stale <code>DELETED</code> row still tells file-reaper that path is deletable, so the reaper may remove the new, untransferred file.</td><td>agent</td></tr>
-      <tr><td><span class="chip part">S2</span></td><td class="mono">fts</td><td><code>/config</code> renders the whole <code>AppConfig</code> via <code>dataclasses.asdict</code>, including <code>saml.secret_key</code> and the inline <code>sp_key</code>.</td><td>agent</td></tr>
-      <tr><td><span class="chip todo">S3</span></td><td class="mono">fts</td><td>Destination-full is unhandled: <code>ENOSPC</code> becomes a generic transfer error, burns its retries, goes terminal. Nothing then reaches <code>COMPLETED</code>, so nothing becomes deletable, so the <em>source</em> datadisk fills too.</td><td>agent</td></tr>
-      <tr><td><span class="chip todo">S3</span></td><td class="mono">diskwatcher</td><td><strong>Real bug:</strong> <code>ssh.options</code> given as bare <code>Key=Value</code> is spliced into argv without <code>-o</code>, so the option becomes the ssh destination. Every doc and the shipped config show exactly that form. Survived because the test only covers the form that already has <code>-o</code>.</td><td>agent</td></tr>
-      <tr><td><span class="chip todo">S3</span></td><td class="mono">diskwatcher</td><td>The node list is a <strong>fourth</strong> topology copy: 14 trk / 8 calo vs 18 / 14 in operations and power-recovery, and 14 / 11 in power-sequence.yaml. A strict subset &mdash; 19 MC-2 hosts have no config. Deliberate scoping or stale is not determinable from the repo.</td><td>agent, with evidence</td></tr>
-      <tr><td><span class="chip todo">S3</span></td><td class="mono">both</td><td>Neither package has CI, despite 314 test functions in diskwatcher and none at all in dashboard. Several diskwatcher tests exist to prevent specific recurrences.</td><td>agent</td></tr>
-    </tbody>
-  </table></div>
-  <p class="note">Remaining S3/S4 items &mdash; unbounded ingest, hard-coded <code>SECRET_KEY</code>, Flask dev server in production,
-  clock-skew handling, bootstrap naming deviations &mdash; are in each package's <code>ISSUES-PENDING.md</code>.</p>
-</section>
-
-<section>
-  <h2>Questions the review answered</h2>
-  <div class="scroll"><table>
-    <thead><tr><th>Question</th><th>Answer</th></tr></thead>
-    <tbody>
-      <tr><td>Does diskwatcher's federation actually break the peer cycle, or is it convention?</td><td><strong>Enforced in code.</strong> The peer fetch path has no query string and the API only returns peer data when <code>?peers=</code> is truthy, so a peer's peers are structurally unreachable. A second guard refuses a URL resolving back to self.</td></tr>
-      <tr><td>Can one slow peer stall the diskwatcher page?</td><td><strong>No</strong> &mdash; handlers only read a snapshot, fetching is a separate thread with a bounded pool and per-peer timeout. Worst case 15 s against a 30 s interval, so under 2&times; headroom. Runbook item, not a defect.</td></tr>
-      <tr><td>Is the diskwatcher SSH path injectable from config?</td><td>The scanned <code>path</code> is safe &mdash; <code>shlex.quote</code> per element and the probe takes it as <code>argv[1]</code>. Residual risk needs YAML write access, which already equals start-script privilege.</td></tr>
-      <tr><td>Have the 28 per-node configs drifted from their template?</td><td><strong>No drift.</strong> All 27 re-rendered and compared byte-for-byte; zero differences. The generator is the source of truth in practice.</td></tr>
-      <tr><td>Do the C++ and Python dashboard senders emit the same wire schema?</td><td><strong>Yes</strong>, key-for-key and in order. The divergence is in CLI surface: the C++ tool has no <code>--config</code>, so it ignores site YAML entirely.</td></tr>
-      <tr><td>Which port does FTS actually bind &mdash; 5003, 8080 or 5004?</td><td><strong>5003.</strong> <code>start-mu2edaq-fts.sh:16</code> exports <code>CRS_PORT_HTTP=5003</code> and <code>mu2edaq_fts.py:169</code> applies it <em>after</em> config load, unconditionally. The 8080 in four config files is dead on every shipped path; it is live only for a bare <code>python mu2edaq_fts.py</code>, which is the Docker entrypoint. No live collision with resource-manager, so S3 not S2.</td></tr>
-      <tr><td>Does FTS verify transfers by checksum or just size?</td><td><strong>Both, at different stages.</strong> The transfer step checks only the subprocess exit status &mdash; its "transfer_bytes" is <code>getsize(local)</code>, so it can never disagree with the source. A genuine end-to-end digest comparison happens later, before deletion. With <code>checksum.enabled: false</code> the service fails <em>safe</em>: it transfers forever and never deletes.</td></tr>
-      <tr><td>Can the FTS cleaner delete before the verifier confirms?</td><td>The cleaner proper cannot. <strong>Two other paths can</strong>: the manual <code>mark-ready</code> route, and <code>compression.keep_original: false</code>, which unlinks the source immediately after the copy returns rc=0.</td></tr>
-      <tr><td>Are <code>start_fts.sh</code>/<code>stop_fts.sh</code> duplicate files?</td><td><strong>No</strong> &mdash; git symlinks (mode 120000). The agent initially wrote them up as byte-identical copies and corrected itself across all five documents after checking <code>git ls-files -s</code>. The only real duplication is <code>config.example.yaml</code>, which exists twice as independent regular files.</td></tr>
-    </tbody>
-  </table></div>
 </section>
 
 <section>
   <h2>Waves</h2>
   <div class="scroll"><table>
-    <thead><tr><th>Wave</th><th>Scope</th><th>Status</th><th>Notes</th></tr></thead>
+    <thead><tr><th>Wave</th><th>Scope</th><th>Status</th></tr></thead>
     <tbody>
-      <tr><td>0 Setup</td><td>branches in 45 repos + docs repo, mkdocs venv, CONTRACT.md, quarantine record, check-docs.yml</td><td><span class="chip done">done</span></td><td>44/45 submodules branched; kerberos-standards is a worktree and holds its own branch</td></tr>
-      <tr><td>1a Shifter docs</td><td>fix inconsistencies in the published operator site</td><td><span class="chip done">done</span></td><td>commit efc6ab6; strict build clean; 3 contradictions flagged not guessed</td></tr>
-      <tr><td>1b Packages</td><td>per-package review, manifest, docs, man pages &times; 45</td><td><span class="chip prog">3 of 45</span></td><td>done: diskwatcher, dashboard, fts. running: discovery, file-reaper, downtime-logger, phone-notification, bigredbox+heartbeatmonitor, control-room &times;4, network-arbitration &times;4</td></tr>
-      <tr><td>2 Cross-cutting</td><td>port table, topology triplication, inventory duplication &mdash; filed once each</td><td><span class="chip todo">pending</span></td><td>needs all 45 manifests first</td></tr>
-      <tr><td>3 Aggregation</td><td>build-expert-corpus.py &rarr; daq-expert site + daq-expert-markdown</td><td><span class="chip todo">pending</span></td><td>a diagrams/ tree of unknown origin overlaps this; reconcile first</td></tr>
-      <tr><td>4 Verify &amp; ship</td><td>strict builds, man lint, coverage cross-check, gitlink bump, PRs</td><td><span class="chip todo">pending</span></td><td>submodules push first, superproject gitlink last</td></tr>
+<tr><td>0 Setup</td><td>branches, mkdocs toolchain, review contract, quarantine record, CI guard</td><td><span class="chip done">done</span></td></tr>
+<tr><td>1a Shifter docs</td><td>fix the published operator site</td><td><span class="chip done">done</span></td></tr>
+<tr><td>1b Packages</td><td>per-package review, manifest, docs, man pages</td><td><span class="chip prog">in progress</span></td></tr>
+<tr><td>2 Cross-cutting</td><td>ports, topology, inventory duplication, cross-repo defects, filed once each</td><td><span class="chip todo">pending</span></td></tr>
+<tr><td>3 Aggregation</td><td>daq-expert site and daq-expert-markdown corpus from the manifests</td><td><span class="chip todo">pending</span></td></tr>
+<tr><td>4 Verify and ship</td><td>strict builds, man lint, parity checks, pushes, PRs</td><td><span class="chip todo">pending</span></td></tr>
     </tbody>
   </table></div>
 </section>
 
 <section>
-  <h2>Package coverage</h2>
-  <p>Tier A gets a full read; Tier B is restricted to CMake, public headers, plugin registration macros and fcl (a 37 kLOC package would otherwise exhaust an agent's context); Tier C are stubs.</p>
+  <h2>Packages</h2>
+  <p class="note">Tier A gets a full source read. Tier B (otsdaq and artdaq C++) is limited to build files, public headers, plugin registration and fcl, because a 37 kLOC package would exhaust a reviewer's context. Tier C are empty stubs. Severity counts and dependencies come from each package's committed <code>package.yaml</code>.</p>
   <div class="scroll"><table>
-    <thead><tr><th>Group</th><th>Packages</th><th>Tier</th><th>Status</th></tr></thead>
+    <thead><tr><th>Package</th><th class="c">Tier</th><th>Status</th><th>Findings</th><th>Depends on</th></tr></thead>
     <tbody>
-      <tr><td>substrate</td><td class="mono">discovery, config</td><td>A</td><td><span class="chip prog">discovery running</span></td></tr>
-      <tr><td>monitoring</td><td class="mono">dashboard, diskwatcher, heartbeatmonitor, bigredbox, downtime-logger, phone-notification-system, snapshot-viewer, trigger-scalers</td><td>A</td><td><span class="chip prog">2 done, 4 running</span></td></tr>
-      <tr><td>data-movement</td><td class="mono">fts, file-reaper</td><td>A</td><td><span class="chip prog">fts done, file-reaper running</span></td></tr>
-      <tr><td>control-room</td><td class="mono">controlcenter, desktop, controlroom-setup, controlroom</td><td>A</td><td><span class="chip prog">running</span></td></tr>
-      <tr><td>network-arbitration</td><td class="mono">reverse-proxy, resource-manager, cluster-tools, commandline-tools</td><td>A</td><td><span class="chip prog">running</span></td></tr>
-      <tr><td>identity</td><td class="mono">kerberos (+standards worktree), Bootstrap</td><td>A</td><td><span class="chip todo">pending</span></td></tr>
-      <tr><td>operations</td><td class="mono">operations, power-recovery, shifter-tools, CFOControl, runlog-db, dataformat-viewer</td><td>A</td><td><span class="chip todo">pending</span></td></tr>
-      <tr><td>artdaq-data-path</td><td class="mono">artdaq-core-mu2e, artdaq-mu2e, mu2e-pcie-utils, mu2ebintools</td><td>B</td><td><span class="chip todo">pending</span></td></tr>
-      <tr><td>otsdaq-plugins</td><td class="mono">otsdaq-mu2e + 8 subsystem plugins + otsdaq-mu2e-config</td><td>B</td><td><span class="chip todo">pending</span></td></tr>
-      <tr><td>stubs</td><td class="mono">kpp-scripts, mu2e-tdaq-suite</td><td>C</td><td><span class="chip todo">pending</span></td></tr>
+<tr class="grp"><th colspan="5">substrate <span class="gc">1 / 2</span></th></tr>
+<tr><td class="mono">mu2edaq-discovery</td><td class="c">A</td><td><span class="chip done">documented</span></td><td><span class="sev s2">S2&times;3</span> <span class="sev s3">S3&times;7</span> <span class="sev s4">S4&times;6</span></td><td class="deps"><span class=muted>none</span></td></tr>
+<tr><td class="mono">mu2edaq-config</td><td class="c">A</td><td><span class="chip todo">not started</span></td><td></td><td class="deps"></td></tr>
+<tr class="grp"><th colspan="5">monitoring <span class="gc">2 / 8</span></th></tr>
+<tr><td class="mono">mu2edaq-dashboard</td><td class="c">A</td><td><span class="chip done">documented</span></td><td><span class="sev s1">S1&times;1</span> <span class="sev s2">S2&times;5</span> <span class="sev s3">S3&times;7</span> <span class="sev s4">S4&times;1</span></td><td class="deps">discovery</td></tr>
+<tr><td class="mono">mu2edaq-diskwatcher</td><td class="c">A</td><td><span class="chip done">documented</span></td><td><span class="sev s2">S2&times;1</span> <span class="sev s3">S3&times;4</span> <span class="sev s4">S4&times;3</span></td><td class="deps">discovery, discovery, discovery, diskwatcher, operations</td></tr>
+<tr><td class="mono">mu2edaq-heartbeatmonitor</td><td class="c">A</td><td><span class="chip prog">agent running</span></td><td></td><td class="deps"></td></tr>
+<tr><td class="mono">mu2edaq-bigredbox</td><td class="c">A</td><td><span class="chip prog">agent running</span></td><td></td><td class="deps"></td></tr>
+<tr><td class="mono">mu2edaq-downtime-logger</td><td class="c">A</td><td><span class="chip prog">agent running</span></td><td></td><td class="deps"></td></tr>
+<tr><td class="mono">mu2edaq-phone-notification-system</td><td class="c">A</td><td><span class="chip prog">agent running</span></td><td></td><td class="deps"></td></tr>
+<tr><td class="mono">mu2edaq-snapshot-viewer</td><td class="c">A</td><td><span class="chip prog">agent running</span></td><td></td><td class="deps"></td></tr>
+<tr><td class="mono">mu2edaq-trigger-scalers</td><td class="c">A</td><td><span class="chip prog">agent running</span></td><td></td><td class="deps"></td></tr>
+<tr class="grp"><th colspan="5">data-movement <span class="gc">1 / 2</span></th></tr>
+<tr><td class="mono">mu2edaq-fts</td><td class="c">A</td><td><span class="chip done">documented</span></td><td><span class="sev s2">S2&times;7</span> <span class="sev s3">S3&times;7</span> <span class="sev s4">S4&times;1</span></td><td class="deps">discovery, controlroom-setup</td></tr>
+<tr><td class="mono">mu2edaq-file-reaper</td><td class="c">A</td><td><span class="chip prog">agent running</span></td><td></td><td class="deps"></td></tr>
+<tr class="grp"><th colspan="5">control-room <span class="gc">1 / 4</span></th></tr>
+<tr><td class="mono">mu2edaq-controlcenter</td><td class="c">A</td><td><span class="chip done">documented</span></td><td><span class="sev s3">S3&times;3</span> <span class="sev s4">S4&times;3</span></td><td class="deps">dashboard, diskwatcher, heartbeatmonitor, fts, discovery</td></tr>
+<tr><td class="mono">mu2edaq-desktop</td><td class="c">A</td><td><span class="chip prog">agent running</span></td><td></td><td class="deps"></td></tr>
+<tr><td class="mono">mu2edaq-controlroom-setup</td><td class="c">A</td><td><span class="chip prog">agent running</span></td><td></td><td class="deps"></td></tr>
+<tr><td class="mono">mu2edaq-controlroom</td><td class="c">A</td><td><span class="chip prog">agent running</span></td><td></td><td class="deps"></td></tr>
+<tr class="grp"><th colspan="5">network-arbitration <span class="gc">0 / 4</span></th></tr>
+<tr><td class="mono">mu2edaq-reverse-proxy</td><td class="c">A</td><td><span class="chip prog">agent running</span></td><td></td><td class="deps"></td></tr>
+<tr><td class="mono">mu2edaq-resource-manager</td><td class="c">A</td><td><span class="chip prog">agent running</span></td><td></td><td class="deps"></td></tr>
+<tr><td class="mono">mu2edaq-cluster-tools</td><td class="c">A</td><td><span class="chip prog">agent running</span></td><td></td><td class="deps"></td></tr>
+<tr><td class="mono">mu2edaq-commandline-tools</td><td class="c">A</td><td><span class="chip prog">agent running</span></td><td></td><td class="deps"></td></tr>
+<tr class="grp"><th colspan="5">identity <span class="gc">0 / 2</span></th></tr>
+<tr><td class="mono">mu2edaq-kerberos</td><td class="c">A</td><td><span class="chip todo">not started</span></td><td></td><td class="deps"></td></tr>
+<tr><td class="mono">Bootstrap</td><td class="c">A</td><td><span class="chip todo">not started</span></td><td></td><td class="deps"></td></tr>
+<tr class="grp"><th colspan="5">operations <span class="gc">0 / 7</span></th></tr>
+<tr><td class="mono">mu2edaq-operations</td><td class="c">A</td><td><span class="chip todo">not started</span></td><td></td><td class="deps"></td></tr>
+<tr><td class="mono">mu2edaq-power-recovery</td><td class="c">A</td><td><span class="chip todo">not started</span></td><td></td><td class="deps"></td></tr>
+<tr><td class="mono">mu2edaq-shifter-tools</td><td class="c">A</td><td><span class="chip todo">not started</span></td><td></td><td class="deps"></td></tr>
+<tr><td class="mono">mu2edaq-CFOControl</td><td class="c">A</td><td><span class="chip todo">not started</span></td><td></td><td class="deps"></td></tr>
+<tr><td class="mono">mu2edaq-runlog-db</td><td class="c">A</td><td><span class="chip todo">not started</span></td><td></td><td class="deps"></td></tr>
+<tr><td class="mono">mu2edaq-dataformat-viewer</td><td class="c">A</td><td><span class="chip todo">not started</span></td><td></td><td class="deps"></td></tr>
+<tr><td class="mono">mu2edaq-kpp-scripts</td><td class="c">C</td><td><span class="chip todo">not started</span></td><td></td><td class="deps"></td></tr>
+<tr class="grp"><th colspan="5">artdaq-data-path <span class="gc">0 / 5</span></th></tr>
+<tr><td class="mono">artdaq-core-mu2e</td><td class="c">B</td><td><span class="chip todo">not started</span></td><td></td><td class="deps"></td></tr>
+<tr><td class="mono">artdaq-mu2e</td><td class="c">B</td><td><span class="chip todo">not started</span></td><td></td><td class="deps"></td></tr>
+<tr><td class="mono">mu2e-pcie-utils</td><td class="c">B</td><td><span class="chip todo">not started</span></td><td></td><td class="deps"></td></tr>
+<tr><td class="mono">mu2ebintools</td><td class="c">A</td><td><span class="chip todo">not started</span></td><td></td><td class="deps"></td></tr>
+<tr><td class="mono">mu2e-tdaq-suite</td><td class="c">C</td><td><span class="chip todo">not started</span></td><td></td><td class="deps"></td></tr>
+<tr class="grp"><th colspan="5">otsdaq-plugins <span class="gc">0 / 10</span></th></tr>
+<tr><td class="mono">otsdaq-mu2e</td><td class="c">B</td><td><span class="chip todo">not started</span></td><td></td><td class="deps"></td></tr>
+<tr><td class="mono">otsdaq-mu2e-config</td><td class="c">B</td><td><span class="chip todo">not started</span></td><td></td><td class="deps"></td></tr>
+<tr><td class="mono">otsdaq-mu2e-calorimeter</td><td class="c">B</td><td><span class="chip todo">not started</span></td><td></td><td class="deps"></td></tr>
+<tr><td class="mono">otsdaq-mu2e-crv</td><td class="c">B</td><td><span class="chip todo">not started</span></td><td></td><td class="deps"></td></tr>
+<tr><td class="mono">otsdaq-mu2e-dqm</td><td class="c">B</td><td><span class="chip todo">not started</span></td><td></td><td class="deps"></td></tr>
+<tr><td class="mono">otsdaq-mu2e-extmon</td><td class="c">B</td><td><span class="chip todo">not started</span></td><td></td><td class="deps"></td></tr>
+<tr><td class="mono">otsdaq-mu2e-stm</td><td class="c">B</td><td><span class="chip todo">not started</span></td><td></td><td class="deps"></td></tr>
+<tr><td class="mono">otsdaq-mu2e-sync</td><td class="c">B</td><td><span class="chip todo">not started</span></td><td></td><td class="deps"></td></tr>
+<tr><td class="mono">otsdaq-mu2e-tracker</td><td class="c">B</td><td><span class="chip todo">not started</span></td><td></td><td class="deps"></td></tr>
+<tr><td class="mono">otsdaq-mu2e-trigger</td><td class="c">B</td><td><span class="chip todo">not started</span></td><td></td><td class="deps"></td></tr>
     </tbody>
   </table></div>
 </section>
 
 <section>
-  <h2>Shifter site &mdash; defects resolved</h2>
+  <h2>Findings that matter most</h2>
+  <p class="note">Each was read in the source by the orchestrator, not taken from an agent's report. Full write-ups are staged in each package's <code>ISSUES-PENDING.md</code>.</p>
+  <div class="panel">
+    <div class="finding"><span class="sv s1">S1</span><div><span class="pk">mu2edaq-dashboard &middot; dashboard.py:317</span><p><code>POST /api/clear</code> runs an unconditional <code>DELETE FROM messages</code> with no authentication, on a <code>0.0.0.0</code> bind with <code>cors_allowed_origins="*"</code>. Any web page a shifter has open can erase the run's message history with one request. The confirmation dialog is client-side only.</p></div></div>
+    <div class="finding"><span class="sv s2">S2</span><div><span class="pk">mu2edaq-fts &middot; fts/verifier.py:57</span><p>The checksum verifier runs ssh with <code>StrictHostKeyChecking=no</code>. That call is the only integrity check before the local copy is deleted, so anything answering on the destination address can supply the digest.</p></div></div>
+    <div class="finding"><span class="sv s2">S2</span><div><span class="pk">mu2edaq-fts &middot; fts/web.py:1650</span><p>The manual <code>mark-ready</code> route sets <code>ready_for_deletion=True</code> together with <code>checksum_verified=False</code>. In <code>immediate</code> mode, used by every shipped config, the cleaner deletes the source one interval later.</p></div></div>
+    <div class="finding"><span class="sv s2">S2</span><div><span class="pk">mu2edaq-discovery &middot; responder.py:126</span><p>An announcement that serializes past 1400 bytes raises out of the responder thread and kills it. The application keeps running but can no longer be discovered. Sixteen packages embed this responder and none checks that it is alive. Reproduced.</p></div></div>
+    <div class="finding"><span class="sv s2">S2</span><div><span class="pk">mu2edaq-dashboard &rarr; mu2edaq-downtime-logger</span><p>downtime-logger subscribes with a ZeroMQ <code>SUB</code> socket to the dashboard's <code>PULL</code> endpoint. Those socket types cannot exchange messages. Being checked from the downtime-logger side, including whether its target host <code>daq01</code> is live or a stale example.</p></div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Questions the review settled</h2>
   <div class="scroll"><table>
-    <thead><tr><th>Defect</th><th>Location</th><th>Disposition</th></tr></thead>
+    <thead><tr><th>Question</th><th>Answer</th></tr></thead>
     <tbody>
-      <tr><td>Link to <code>firmare.md</code> (typo, &times;2)</td><td class="mono">experts/STM/debugging.md:25,29</td><td><span class="chip done">fixed</span></td></tr>
-      <tr><td><code>../../../ots/</code> one level too deep (&times;3)</td><td class="mono">experts/crv/crv-calibration.md, crv-run.md</td><td><span class="chip done">fixed</span></td></tr>
-      <tr><td>Image path to a nonexistent directory</td><td class="mono">experts/STM/ots-stm.md:38</td><td><span class="chip done">fixed</span></td></tr>
-      <tr><td>Anchor <code>#power-up</code> on a page with no such heading</td><td class="mono">experts/daq/cold-start.md:104</td><td><span class="chip done">fixed</span></td></tr>
-      <tr><td>Anchor typo <code>dag-node</code></td><td class="mono">experts/daq/flash-firmware.md:28</td><td><span class="chip done">fixed</span></td></tr>
-      <tr><td>Power-injector anchor double-hyphened (&times;2)</td><td class="mono">experts/crv/power-up.md, power-down.md</td><td><span class="chip done">fixed</span></td></tr>
-      <tr><td><strong>Local port 3025 bound twice &rarr; HWDev tunnel never opened</strong></td><td class="mono">connecting.md:127</td><td><span class="chip done">fixed</span></td></tr>
-      <tr><td>Option B missing the DQM forward that Option A has</td><td class="mono">connecting.md:119-134</td><td><span class="chip done">fixed</span></td></tr>
-      <tr><td><code>background/</code> (3 pages) in neither nav nor index</td><td class="mono">docs/background/</td><td><span class="chip done">wired in + written</span></td></tr>
-      <tr><td>Two TODOs rendering to operators</td><td class="mono">runco.md:47, flash-firmware.md:104</td><td><span class="chip done">fixed</span></td></tr>
-      <tr><td>6 STM pages start at <code>##</code>, no H1</td><td class="mono">experts/STM/*, monitoring/stm.md</td><td><span class="chip done">fixed</span></td></tr>
-      <tr><td>power-up.md titled &ldquo;STM OTS expert instructions&rdquo;</td><td class="mono">experts/STM/power-up.md:2</td><td><span class="chip done">fixed</span></td></tr>
-      <tr><td>Malformed link, LC/LCA contradiction, self-contradicting heading</td><td class="mono">experts/crv/firmware.md</td><td><span class="chip done">fixed</span></td></tr>
-      <tr><td>10 pseudo-admonitions; <code>!!! important</code> is not a Material type</td><td class="mono">6 files</td><td><span class="chip done">fixed</span></td></tr>
-      <tr><td>Vestigial <code>order:</code> key (1 page, read by nothing)</td><td class="mono">connecting.md:4</td><td><span class="chip done">removed</span></td></tr>
-      <tr><td>Whitespace, newlines, tab, stray &ldquo;B&rdquo;, .PNG case, 0755 modes</td><td class="mono">13 files, 8 images</td><td><span class="chip done">fixed</span></td></tr>
-      <tr><td><strong>OTS host: gateway01 vs gateway02 on :8443</strong></td><td class="mono">connecting.md / systems.md / ots/README.md</td><td><span class="chip part">flagged, not guessed</span></td></tr>
-      <tr><td><strong>Calo node range disagrees 3 ways</strong></td><td class="mono">cold-start.md / flash-firmware.md</td><td><span class="chip part">flagged, not guessed</span></td></tr>
-      <tr><td><strong>STM step flashes a CRV-named bitstream</strong></td><td class="mono">flash-firmware.md:154-159</td><td><span class="chip part">flagged, not guessed</span></td></tr>
-    </tbody>
-  </table></div>
-  <p class="note">The three flagged items cannot be resolved from the repository. Each carries a warning admonition naming both variants. Picking one silently would put a wrong value into a production operator procedure.</p>
-</section>
-
-<section>
-  <h2>Verification matrix</h2>
-  <div class="scroll"><table>
-    <thead><tr><th>Check</th><th>Covers</th><th>Status</th></tr></thead>
-    <tbody>
-      <tr><td class="mono">mkdocs build --strict (shifter)</td><td>missing pages, broken relative links, dead #anchors</td><td><span class="chip done">pass, 37 pages</span></td></tr>
-      <tr><td class="mono">validation.links.anchors: warn</td><td>promotes anchor breakage from INFO to a strict failure</td><td><span class="chip done">enabled</span></td></tr>
-      <tr><td class="mono">check-docs.yml</td><td>strict build of every site on each PR</td><td><span class="chip done">added</span></td></tr>
-      <tr><td class="mono">mkdocs build --strict (daq-expert)</td><td>the new expert site</td><td><span class="chip todo">site not built yet</span></td></tr>
-      <tr><td class="mono">mandoc -T lint / groff -z</td><td>every man page renders without error</td><td><span class="chip todo">pending</span></td></tr>
-      <tr><td class="mono">.TH section vs manN/ dir</td><td>section number matches the containing directory</td><td><span class="chip todo">pending</span></td></tr>
-      <tr><td class="mono">executable &harr; man page parity</td><td>no package ships an undocumented executable</td><td><span class="chip todo">pending</span></td></tr>
-      <tr><td class="mono">manifest schema validation</td><td>45 parse; group in vocabulary; every evidence is a real file:line</td><td><span class="chip todo">pending</span></td></tr>
-      <tr><td class="mono">issue reconciliation</td><td>filed count matches findings[]; every URL resolves</td><td><span class="chip todo">blocked on filing</span></td></tr>
-      <tr><td class="mono">tracked-artifact audit</td><td>no venv/build/db/key tracked, in tree or history</td><td><span class="chip done">clean except fts history</span></td></tr>
-      <tr><td class="mono">submodule integrity</td><td>all on branch, clean, pushed; gitlinks resolve</td><td><span class="chip todo">pending</span></td></tr>
+      <tr><td>Which port does FTS bind: 5003, 8080 or 5004?</td><td><strong>5003.</strong> The start script exports <code>CRS_PORT_HTTP=5003</code> and the program applies it after loading config. The 8080 in its config files is live only for a bare run, which is the Docker entrypoint. No collision with the resource manager.</td></tr>
+      <tr><td>Does diskwatcher's peer federation really stop at one hop?</td><td><strong>Yes, in code.</strong> The peer fetch never sends <code>?peers=</code>, and only that parameter returns a peer's peers. A second check refuses a peer that resolves back to itself.</td></tr>
+      <tr><td>Have the 28 diskwatcher node configs drifted from the template?</td><td><strong>No.</strong> All re-rendered and compared byte for byte.</td></tr>
+      <tr><td>Do the C++ and Python dashboard senders agree?</td><td>On the wire, <strong>yes</strong>, key for key. The C++ tool has no <code>--config</code>, so it ignores site settings.</td></tr>
+      <tr><td>Does FTS verify by checksum?</td><td>Before deletion, yes: a real end-to-end digest. The transfer step itself checks only the exit status. With checksums disabled it fails safe: it never deletes.</td></tr>
+      <tr><td>Which package runs a discovery sidecar under the system <code>python3</code>?</td><td><strong>controlroom-setup</strong> (its VNC responder). Earlier briefs said trigger-scalers; that package links the C++ responder directly.</td></tr>
     </tbody>
   </table></div>
 </section>
 
 <section>
-  <h2>Corrections to the original brief</h2>
-  <p>The initial survey read the working tree rather than the git index. Checking <code>git ls-files</code> and history instead:</p>
-  <div class="scroll"><table>
-    <thead><tr><th>Claim</th><th>Reality</th><th>Severity</th></tr></thead>
-    <tbody>
-      <tr><td>apns_key.p8 + auth.api_tokens committed to a public repo</td><td>Gitignored, never in history. <code>git ls-files</code> returns 0 for all six named packages.</td><td><span class="chip done">not a defect</span></td></tr>
-      <tr><td>runlog-db/.venv, downtime-logger/events.db, resource-manager/state.json, heartbeatmonitor _deps committed</td><td>All ignored, on disk only.</td><td><span class="chip done">not a defect</span></td></tr>
-      <tr><td>fts_status.db + venv committed</td><td>True, and already removed in b8620dd / 72ff2cf. Still in history (~2093 paths).</td><td><span class="chip part">S4</span></td></tr>
-      <tr><td>reverse-proxy diskwatcher: 8093 port conflict</td><td>Inside a commented-out example block; live value is <code>services: {}</code>.</td><td><span class="chip part">S4 stale comment</span></td></tr>
-      <tr><td>mu2edaq-config tracks an APNs private key</td><td><strong>True and not previously reported.</strong> A real EC P-256 key in three snapshot dirs. That repo is private, so contained rather than exposed.</td><td><span class="chip fail">needs rotation call</span></td></tr>
-      <tr><td>kerberos-standards is a duplicate clone with a wrong remote</td><td>It is a <strong>git worktree</strong> of mu2edaq-kerberos. One package, not two; the remote is shared by design.</td><td><span class="chip done">not a defect</span></td></tr>
-      <tr><td>power-injectors anchor: single-hyphen spelling is broken</td><td>Backwards. The rendered id is single-hyphen, so the other two pages were the broken ones.</td><td><span class="chip done">corrected</span></td></tr>
-    </tbody>
-  </table></div>
-</section>
-
-<section>
-  <h2>Design decisions</h2>
-  <div class="scroll"><table>
-    <thead><tr><th>Decision</th><th>Choice</th><th>Why</th></tr></thead>
-    <tbody>
-      <tr><td>Docs repo branch point</td><td><code>docs/index-audience-cleanup</code>, not main</td><td>that commit is the audience normalization making this copy canonical; branching from main would regress it</td></tr>
-      <tr><td>Submodule branch point</td><td>each repo's own HEAD</td><td>12 otsdaq/artdaq repos are on develop, shifter-tools on a feature branch; forcing main reverts work</td></tr>
-      <tr><td>Agents file issues, never fix code</td><td>docs, man pages and man-layout moves only</td><td>45 agents making unreviewed behavioural changes across 40 production repos is not a reviewable change</td></tr>
-      <tr><td>doc/ vs docs/</td><td>keep whichever exists</td><td>in the otsdaq family doc/ is wired into Doxyfile.in and CMake; renaming breaks the Doxygen build for no reader benefit</td></tr>
-      <tr><td>Issue labels</td><td>one <code>mega-review</code> label; severity in the body</td><td>a 4-severity set across 40 repos is 160 label creations carrying no new information</td></tr>
-      <tr><td>Dedup key</td><td>sha1(repo:path:rule_id), no line number</td><td>lets a re-run comment on the existing issue instead of duplicating</td></tr>
-      <tr><td>Unverifiable facts</td><td>flag with an admonition, file S2, do not pick</td><td>a guessed hostname or node range becomes a production operator procedure</td></tr>
-      <tr><td>rsync --delete on the shifter publish</td><td>deliberately NOT added</td><td>/online/ is the live site root with unknown co-tenants; highest blast radius available here</td></tr>
-      <tr><td>Anchor checking</td><td>mkdocs <code>validation.links.anchors</code></td><td>mkdocs 1.6 already validates anchors at INFO; promoting it replaces the custom script the plan called for</td></tr>
-    </tbody>
-  </table></div>
-</section>
-
-<section>
-  <h2>Open items</h2>
+  <h2>Shifter site</h2>
+  <p>Committed in <code>mu2edaq-documentation</code> as <code>efc6ab6</code>. The site now builds clean under <code>mkdocs build --strict</code> with anchor validation, and a new PR check keeps it that way.</p>
   <ul>
-    <li><strong>Three disputed facts</strong> need an expert: OTS gateway host, calorimeter node range, the STM/CRV bitstream.</li>
-    <li><strong>7 issues staged</strong> in <code>ISSUES-PENDING-documentation.md</code>, ready to file verbatim.</li>
-    <li><strong>APNs key in mu2edaq-config</strong> &mdash; rotation and history scrubbing are the owner's call; not done unprompted.</li>
-    <li><strong>A <code>diagrams/</code> tree of unknown origin</strong> appeared in the docs repo mid-session (240+ generated Mermaid/SVG files). Left untracked; overlaps the planned daq-expert-markdown corpus.</li>
-    <li><strong>mu2edaq-file-reaper has no GitHub remote</strong> and is absent from .gitmodules; it vanishes on a fresh clone. Findings stage locally.</li>
-    <li><strong>One foreign dirty file</strong> in mu2edaq-power-recovery (a regenerated requirements.txt) will appear in that submodule's diff.</li>
+    <li>Fixed all six strict-mode failures: broken links, a missing image, two dead anchors.</li>
+    <li>Fixed a live tunnel bug: the one-line ssh command bound local port 3025 twice, so the HWDev forward never opened.</li>
+    <li>Wired in the three background pages that were in neither the nav nor the index, and wrote the glossary.</li>
+    <li>Removed two TODOs that rendered on the operator site; normalized headings, titles, admonitions, whitespace and image names.</li>
+    <li>Flagged, did not guess: the OTS gateway host, the calorimeter node range, the CRV-named STM bitstream.</li>
   </ul>
 </section>
+
+<section>
+  <h2>Corrections and decisions</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Item</th><th>What we found or chose</th></tr></thead>
+    <tbody>
+      <tr><td>Reported secret exposure in phone-notification-system</td><td>Not real: the key and token files are gitignored and never committed. A genuine APNs key <em>is</em> tracked in three snapshot directories of the <strong>private</strong> mu2edaq-config repo. Rotation is the owner's call.</td></tr>
+      <tr><td>kerberos-standards as a duplicate package</td><td>It is a git worktree of mu2edaq-kerberos. Reviewed once.</td></tr>
+      <tr><td>file-reaper had no remote</td><td>Registered as Mu2e/mu2edaq-file-reaper by another session on 2026-10-01. Its findings now route there.</td></tr>
+      <tr><td>Reviewers fix code?</td><td>No. They write docs and man pages and stage issues. Unreviewed behavioural changes across 40 production repos would not be reviewable.</td></tr>
+      <tr><td><code>doc/</code> vs <code>docs/</code></td><td>Kept as found. In the otsdaq family <code>doc/</code> is wired into the Doxygen build.</td></tr>
+      <tr><td>Issue labels</td><td>One <code>mega-review</code> label; severity in the body. A fingerprint without line numbers lets a re-run skip what is already filed.</td></tr>
+      <tr><td><code>--delete</code> on the shifter publish</td><td>Not added. <code>/online/</code> is the live site root and may hold content this repo does not own.</td></tr>
+      <tr><td>Agents stopped mid-run</td><td>The first wave ran on a provider with a monthly token cap and seven agents died. Their partial files are being audited and completed, not discarded.</td></tr>
+    </tbody>
+  </table></div>
+</section>
 </div>
+
 </body>
 </html>

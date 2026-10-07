@@ -3,11 +3,9 @@
 updated: 2026-10-06
 wave: 1b + 3
 running:
-- artdaq-core-mu2e
 - artdaq-mu2e
 - mu2e-pcie-utils
 - otsdaq-mu2e
-- otsdaq-mu2e-calorimeter
 - otsdaq-mu2e-crv
 - otsdaq-mu2e-dqm
 - otsdaq-mu2e-stm

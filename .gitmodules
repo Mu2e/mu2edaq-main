@@ -130,3 +130,6 @@
 [submodule "mu2edaq-bootstrap"]
 	path = mu2edaq-bootstrap
 	url = git@github.com:Mu2e/mu2edaq-bootstrap.git
+[submodule "mu2e-certbot"]
+	path = mu2e-certbot
+	url = git@github.com:Mu2e/mu2e-certbot.git
